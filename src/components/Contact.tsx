@@ -1,5 +1,5 @@
 import { useState, FormEvent } from "react";
-import { Mail, Github, Linkedin, Send, CheckCircle2, Loader2, AlertCircle } from "lucide-react";
+import { Mail, Github, Linkedin, Send, CheckCircle2, Loader2, AlertCircle, Briefcase, Database, Bot } from "lucide-react";
 import { BIO_SUMMARY } from "../data";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -63,8 +63,33 @@ export default function Contact() {
             Get In Touch
           </h2>
           <p className="text-xs text-gray-400 max-w-xl font-sans leading-relaxed">
-            I am always open to discussing backend engineering opportunities, academic projects, or internships.
+            I'm open to full-time roles, academic collaborations, and I also take on freelance/contract work.
           </p>
+        </motion.div>
+
+        {/* Available For block */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          className="p-5 rounded-[24px] liquid-glass-card card-contact space-y-3"
+        >
+          <span className="text-[10px] font-mono text-emerald-400 uppercase tracking-widest block font-bold">Available For</span>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+            <div className="flex items-center space-x-2.5 p-3 rounded-xl bg-white/[0.01] border border-white/5 text-xs">
+              <Briefcase className="h-4 w-4 text-cyan-400 shrink-0" />
+              <span className="text-gray-300">Short-term backend/API contracts</span>
+            </div>
+            <div className="flex items-center space-x-2.5 p-3 rounded-xl bg-white/[0.01] border border-white/5 text-xs">
+              <Database className="h-4 w-4 text-violet-400 shrink-0" />
+              <span className="text-gray-300">Data pipeline & lead-enrichment builds</span>
+            </div>
+            <div className="flex items-center space-x-2.5 p-3 rounded-xl bg-white/[0.01] border border-white/5 text-xs">
+              <Bot className="h-4 w-4 text-pink-400 shrink-0" />
+              <span className="text-gray-300">AI/LLM integration work</span>
+            </div>
+          </div>
         </motion.div>
 
         {/* Contact Grid blocks */}

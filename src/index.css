@@ -49,10 +49,11 @@ body {
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
   border-radius: 24px;
-  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 320ms cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
-  box-shadow: 
+  will-change: transform;
+  box-shadow:
     0 10px 30px -10px rgba(0, 0, 0, 0.7),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.03);
 }
@@ -69,8 +70,8 @@ body {
 }
 
 .liquid-glass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 
+  transform: translateY(-2px);
+  box-shadow:
     0 20px 40px -15px rgba(0, 0, 0, 0.85),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.06);
 }
@@ -261,6 +262,17 @@ body {
 
 .liquid-glass-btn-primary:active {
   transform: scale(0.98);
+}
+
+/* Contact channel items */
+.liquid-glass-contact-item {
+  transition: background 250ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-contact-item:hover {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Printable resume media rules */

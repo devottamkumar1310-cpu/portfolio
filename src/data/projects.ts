@@ -80,17 +80,17 @@ export const PROJECTS: Project[] = [
   {
     id: "friday",
     title: "FRIDAY",
-    tagline: "AI-Powered Personalized Learning Platform",
-    category: "AI Learning Intelligence",
+    tagline: "AI Adaptive Study Planner for Competitive Exams",
+    category: "AI Exam Prep Intelligence",
     status: "Currently Building",
     period: "2026 - Present",
     importanceLevel: "major",
-    description: "FRIDAY is an AI-powered learning intelligence platform designed to help students discover teachers, learning resources, and study strategies tailored to their unique learning styles and behavior.",
+    description: "FRIDAY is an AI-powered adaptive study planner for competitive exam students (JEE, GATE, UPSC, CAT, NEET), generating personalized study plans and resource recommendations tailored to each student's learning pace and style.",
     problem: [
-      "Traditional educational platforms offer rigid, one-size-fits-all curricula that ignore individual student learning behaviors, pacing, and cognitive styles. This mismatch leads to poor student engagement, high dropout rates in online courses, and difficulty in connecting students with educators who match their learning styles."
+      "Traditional educational platforms offer rigid, one-size-fits-all curricula that ignore individual student learning behaviors, pacing, and cognitive styles. This mismatch leads to poor student engagement, high dropout rates in online courses, and study plans that don't adapt to how a student is actually progressing."
     ],
-    motivation: "To build a dynamic educational matching engine that treats learning as a multi-dimensional system. By evaluating student interaction patterns, assessment metrics, and preferred modalities (visual, auditory, kinesthetic), FRIDAY aims to match students with the ideal teachers and curate custom study pathways that evolve with the student's progress.",
-    solution: "FRIDAY combines cognitive profiling questionnaires with backend recommendation algorithms to map learning profiles. It offers student-teacher matching, personalized study plan curation, and an AI study guide that breaks down complex textbooks into progressive learning tasks based on the student's cognitive speed.",
+    motivation: "To build a dynamic study planning engine that treats exam preparation as a multi-dimensional system. By evaluating student interaction patterns, assessment metrics, and preferred modalities (visual, auditory, kinesthetic), FRIDAY aims to curate custom study pathways for competitive exam students that evolve with the student's progress.",
+    solution: "FRIDAY combines cognitive profiling questionnaires with backend recommendation algorithms to map learning profiles. It offers personalized study plan curation and an AI study guide that breaks down complex syllabi into progressive learning tasks based on the student's cognitive speed.",
     keyCapabilities: [
       "Cognitive Learning Style Assessment tracking visual, auditory, and kinesthetic profiles",
       "Student-Teacher Compatibility Matching using multi-dimensional cosine similarity",
