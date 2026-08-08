@@ -10,11 +10,11 @@ export default function CurrentlyBuilding() {
 
   // Key focus areas mapping
   const focusAreas = [
-    "Matching Engine",
+    "Scheduling Engine",
     "Assessment Framework",
     "Recommendation System",
     "Analytics Dashboard",
-    "Educational Intelligence Layer"
+    "Planning Intelligence Layer"
   ];
 
   return (

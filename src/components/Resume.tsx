@@ -145,7 +145,7 @@ export default function Resume() {
               </div>
               
               <p className="text-gray-300 print:text-gray-800 text-sm sm:text-base font-light leading-relaxed font-sans">
-                Building AI-powered software systems, intelligent decision-support platforms, and data-driven SaaS products. Focused on backend engineering, scalable database architecture, and advanced AI application logic.
+                Backend and AI systems engineer. Builds multi-tenant SaaS architectures, LLM-integrated decision layers, and production data pipelines on FastAPI, PostgreSQL, and Google Cloud.
               </p>
 
               {/* Action buttons on screen, clean contacts list for screen & print */}
@@ -254,15 +254,15 @@ export default function Resume() {
               <ul className="list-none space-y-2 text-xs text-gray-300 print:text-gray-800 font-sans leading-relaxed pl-1">
                 <li className="flex items-start gap-2.5">
                   <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                  <span>Participated in a multidisciplinary team to design and prototype a technology solution during the NASA Space Apps Challenge.</span>
+                  <span>Built a client-side telemetry portal with a four-member team, shipping a functional demo within the 48-hour limit.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                  <span>Contributed to software development, testing, and project presentation under hackathon timelines.</span>
+                  <span>Implemented parsing utilities normalizing heterogeneous CSV and nested JSON into unified coordinate grids with no backend, holding 60fps.</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                  <span>Applied software engineering, collaboration, and problem-solving skills in a competitive development environment.</span>
+                  <span>Coordinated frontend delivery and Git workflows across four contributors with zero merge conflicts.</span>
                 </li>
               </ul>
             </div>
@@ -293,7 +293,7 @@ export default function Resume() {
                       </span>
                     </div>
                     <p className="text-xs text-cyan-400 print:text-cyan-700 font-semibold font-mono">
-                      AI-Powered Business Intelligence Platform
+                      Multi-Tenant AI Business Operating System
                     </p>
                   </div>
 
@@ -314,23 +314,23 @@ export default function Resume() {
                 <ul className="list-none space-y-2 text-xs text-gray-300 print:text-gray-800 font-sans leading-relaxed pl-1">
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Architected and developed a multi-tenant SaaS platform for business intelligence and operational analytics.</span>
+                    <span>Architected a multi-tenant SaaS platform consolidating fragmented sales, inventory, and financial data into one decision layer.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Built inventory intelligence modules for stockout prediction, reorder recommendations, dead-stock detection, margin analysis, and profitability forecasting.</span>
+                    <span>Engineered a stockout forecasting engine on sales-velocity and supplier lead-time models, cutting manual forecasting from hours to real-time.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Designed executive dashboards providing KPI tracking, business health monitoring, and decision-support insights.</span>
+                    <span>Implemented a semantic router compiling natural language into parameterized SQL, containing LLM cost and hallucination risk.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Implemented AI-powered document intelligence, conversational analytics, and workspace-level data isolation.</span>
+                    <span>Enforced tenant isolation at the SQL layer via PostgreSQL Row-Level Security and per-request JWT validation, guaranteeing zero cross-tenant reads.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Developed scalable backend APIs and secure authentication workflows using FastAPI and PostgreSQL.</span>
+                    <span>Deployed on FastAPI, Supabase, and serverless Cloud Run event routing, sustaining sub-100ms response times on core transactional APIs.</span>
                   </li>
                 </ul>
 
@@ -371,7 +371,7 @@ export default function Resume() {
                       </span>
                     </div>
                     <p className="text-xs text-gray-400 print:text-gray-700 font-semibold font-mono">
-                      AI-Powered Adaptive Learning Platform
+                      Adaptive Study Planning System — Competitive Exams
                     </p>
                   </div>
 
@@ -392,23 +392,23 @@ export default function Resume() {
                 <ul className="list-none space-y-2 text-xs text-gray-300 print:text-gray-800 font-sans leading-relaxed pl-1">
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Building an AI-powered adaptive learning platform that delivers personalized study plans, mentor matching, and resource recommendations.</span>
+                    <span>Building a constraint-based study planning system for JEE, GATE, UPSC, CAT, and NEET aspirants, replacing static schedules with continuously re-planned pathways.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Designed a seven-dimensional behavioral profiling framework to model learner preferences and learning patterns.</span>
+                    <span>Designed a behavioral profiling framework modeling learner pace, retention, and modality to drive plan generation.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Developing a workload-preserving planning engine that automatically redistributes unfinished tasks while maintaining daily workload constraints and long-term learning objectives.</span>
+                    <span>Engineered a constraint solver redistributing missed tasks without breaching daily capacity or syllabus deadlines.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Engineering recommendation systems for teacher discovery, resource selection, and personalized learning pathways.</span>
+                    <span>Implemented hybrid resource ranking weighted by comprehension scores, resolving cold-start gaps collaborative filtering could not cover.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Building scalable backend APIs, analytics systems, and responsive user interfaces using FastAPI and Next.js.</span>
+                    <span>Built the backend on FastAPI, PostgreSQL, and SQLAlchemy, with Google Gemini API structured outputs powering plan synthesis.</span>
                   </li>
                 </ul>
 

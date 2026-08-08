@@ -4,12 +4,12 @@ export const PROJECTS: Project[] = [
   {
     id: "eve",
     title: "EVE",
-    tagline: "Flagship AI Business Operating System",
+    tagline: "Multi-Tenant AI Business Operating System",
     category: "AI & Backend Systems",
     status: "Completed & Deployed",
     period: "2026",
     importanceLevel: "flagship",
-    description: "EVE is an AI-powered business operating system that helps founders monitor, analyze, and optimize business performance through a unified executive command center.",
+    description: "Multi-tenant SaaS system unifying sales, inventory, and financial data into one decision layer. The LLM compiles natural language into parameterized SQL instead of ingesting raw data; PostgreSQL RLS enforces tenant isolation at the database layer. FastAPI, Supabase, Google Gemini API, Cloud Run.",
     problem: [
       "Small business founders operate in fragmented silos, jumping between distinct platforms for sales, inventory tracking, financial analytics, and client management. This lack of automated data aggregation results in delayed decision-making, unpredicted stockouts, and poor real-time financial visibility."
     ],
@@ -72,7 +72,7 @@ export const PROJECTS: Project[] = [
     lessonsLearned: "Building EVE highlighted the necessity of shifting complex security logic to the database layer via row-level security and indexing, and proved that using LLMs as structured action-compilers is far more robust than letting them read and reason over large raw text outputs.",
     screenshots: ["/assets/eve_landing.png"],
     // Backwards compatibility fields for Resume/Header
-    techStack: ["Next.js 15", "FastAPI", "PostgreSQL", "Google Gemini AI", "Cloud Run"],
+    techStack: ["Next.js 15", "FastAPI", "PostgreSQL", "Google Gemini API", "Cloud Run"],
     githubLink: "https://github.com/devottamkumar1310-cpu",
     liveLink: "https://www.eveinventory.in",
     vision: "To build a unified executive command center that acts as an intelligent COO, providing real-time forecasting and conversational queries."
@@ -85,23 +85,23 @@ export const PROJECTS: Project[] = [
     status: "Currently Building",
     period: "2026 - Present",
     importanceLevel: "major",
-    description: "FRIDAY is an AI-powered adaptive study planner for competitive exam students (JEE, GATE, UPSC, CAT, NEET), generating personalized study plans and resource recommendations tailored to each student's learning pace and style.",
+    description: "Constraint-based study planning system for JEE, GATE, UPSC, CAT, and NEET aspirants. Models learner behavior across multiple dimensions and re-plans continuously, redistributing missed work within fixed daily capacity. FastAPI, PostgreSQL, Google Gemini API.",
     problem: [
       "Traditional educational platforms offer rigid, one-size-fits-all curricula that ignore individual student learning behaviors, pacing, and cognitive styles. This mismatch leads to poor student engagement, high dropout rates in online courses, and study plans that don't adapt to how a student is actually progressing."
     ],
-    motivation: "To build a dynamic study planning engine that treats exam preparation as a multi-dimensional system. By evaluating student interaction patterns, assessment metrics, and preferred modalities (visual, auditory, kinesthetic), FRIDAY aims to curate custom study pathways for competitive exam students that evolve with the student's progress.",
-    solution: "FRIDAY combines cognitive profiling questionnaires with backend recommendation algorithms to map learning profiles. It offers personalized study plan curation and an AI study guide that breaks down complex syllabi into progressive learning tasks based on the student's cognitive speed.",
+    motivation: "Treat exam preparation as a scheduling problem under hard constraints rather than a static content feed. Interaction patterns, assessment scores, and preferred modality drive a plan that adapts as the student falls ahead or behind.",
+    solution: "Structured diagnostics map each learner into a behavioral profile. A constraint-based scheduler generates the study plan and re-plans on every miss, while an AI study agent decomposes syllabi into sequenced tasks weighted by comprehension scores.",
     keyCapabilities: [
-      "Cognitive Learning Style Assessment tracking visual, auditory, and kinesthetic profiles",
-      "Student-Teacher Compatibility Matching using multi-dimensional cosine similarity",
-      "Custom Dynamic Syllabus Pathways that adapt to student completion rates",
-      "Personalized Resource Curation suggesting articles and videos based on comprehension scores",
-      "AI Study Guidance chat agent for interactive textbook breakdown"
+      "Behavioral profiling across pace, retention, and modality dimensions",
+      "Constraint-based scheduler enforcing fixed daily capacity limits",
+      "Dynamic syllabus pathways that re-plan against completion rates",
+      "Resource ranking driven by per-topic comprehension scores",
+      "AI study agent decomposing syllabi into sequenced tasks"
     ],
     engineeringHighlights: [
-      "Proprietary Matching Engine scoring student-teacher compatibility based on teaching style and student cognitive needs.",
-      "Learning behavior analysis tracking user drop-offs and engagement to adapt content difficulty.",
-      "Recommendation system filtering learning resources and video materials matching the student's current learning speed."
+      "Constraint solver redistributing missed tasks without breaching daily capacity or syllabus deadlines.",
+      "Behavioral analysis tracking drop-off and engagement to adjust topic difficulty.",
+      "Hybrid resource ranking resolving cold-start gaps that collaborative filtering cannot cover."
     ],
     techStackBreakdown: [
       {
@@ -123,22 +123,22 @@ export const PROJECTS: Project[] = [
     ],
     technicalChallenges: [
       {
-        title: "Multi-Dimensional Recommendation Matching",
-        problem: "Students have diverse, multi-faceted learning profiles. A standard content-based filtering model was too simple, while collaborative filtering was ineffective due to cold-start problems for new students and teachers.",
-        solution: "Created a hybrid heuristic matching algorithm. The engine first classifies students and teachers into multidimensional vectors (pace, detail level, feedback frequency, modality). It computes a cosine similarity score to generate baseline compatibility rankings, which then adapt as real-time feedback loops record student satisfaction and performance."
+        title: "Constraint-Preserving Re-Planning",
+        problem: "Students miss scheduled tasks constantly. Naive rollover compounds backlog into unachievable days, while dropping tasks silently breaks syllabus coverage before the exam date.",
+        solution: "Built a constraint-based scheduler that treats daily capacity as a hard bound and syllabus completion as a fixed deadline. Missed tasks are re-distributed across remaining days by priority and topic dependency, with per-topic comprehension scores weighting how much repeat coverage each unit receives."
       }
     ],
     results: [
-      "Structured a profile framework tracking 5 distinct cognitive learning dimensions.",
-      "Designed a recommendation database serving custom-tailored resource links.",
-      "Created an interactive mockup dashboard for real-time student-teacher tracking."
+      "Profile framework tracking 5 distinct behavioral dimensions.",
+      "Recommendation store serving topic-ranked resources against comprehension scores.",
+      "Interactive dashboard surfacing plan adherence and backlog in real time."
     ],
-    lessonsLearned: "Developing FRIDAY reinforced that recommendation systems are only as good as the structured input parameters. Gathering high-quality initial data through short, gamified cognitive exercises yields far better personalization than attempting to infer styles purely from unstructured web clicks.",
+    lessonsLearned: "FRIDAY reinforced that planning quality is bounded by input quality. Short structured diagnostics yield far better personalization than inferring learner behavior from unstructured interaction logs.",
     // Backwards compatibility fields for Resume/Header
     techStack: ["Next.js 15", "FastAPI", "PostgreSQL", "Python", "Tailwind CSS"],
     githubLink: "https://github.com/devottamkumar1310-cpu",
-    vision: "To build a personalized learning system tracking cognitive learning styles and matching students with educators.",
-    currentProgress: "Focusing on the Matching Engine, Assessment Framework, Recommendation System, Analytics Dashboard, and Educational Intelligence Layer."
+    vision: "A study planning system that holds syllabus deadlines and daily capacity as hard constraints while adapting to real learner behavior.",
+    currentProgress: "Focusing on the Scheduling Engine, Assessment Framework, Recommendation System, Analytics Dashboard, and Planning Intelligence Layer."
   },
   {
     id: "nasa-space-apps",
@@ -148,7 +148,7 @@ export const PROJECTS: Project[] = [
     status: "Completed",
     period: "Oct 2025",
     importanceLevel: "condensed",
-    description: "An interactive solution for a real-world space challenge built in a fast-paced hackathon environment by a four-member team.",
+    description: "Client-side telemetry portal delivered by a four-member team in 48 hours. Normalizes heterogeneous CSV and nested JSON into interactive spatial grids with no backend, holding 60fps. Vanilla HTML, CSS, JavaScript.",
     problem: [
       "Space agency datasets are often highly complex, massive, and presented in dry raw formats (like JSON or CSV). This makes it difficult for the public, students, and non-specialist researchers to easily visualize, understand, and explore astronomical patterns and environmental metrics."
     ],

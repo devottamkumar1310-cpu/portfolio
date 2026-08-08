@@ -34,7 +34,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
   {
     period: "2026",
     title: "Building FRIDAY",
-    subtitle: "AI Learning Intelligence Platform",
-    description: "Currently architecting an advanced recommendation engine and personalized learning ecosystem utilizing behavioral analytics and LLM integrations."
+    subtitle: "Adaptive Study Planning System",
+    description: "Architecting a constraint-based scheduling engine and behavioral profiling layer for competitive exam preparation, backed by LLM-driven plan synthesis."
   }
 ];
