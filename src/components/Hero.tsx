@@ -71,26 +71,29 @@ export default function Hero({ onTabChange }: HeroProps) {
         </motion.p>
         
         {/* 5. Focus Tags */}
-        <motion.div
-          initial={FADE_UP.initial}
-          animate={FADE_UP.animate}
-          transition={FADE_UP.transition(0.52)}
-          className="flex flex-col items-center gap-2.5 mb-10 w-full"
-        >
-          <span className="text-[10px] font-mono text-gray-500 uppercase tracking-[0.2em] font-bold">
+        <div className="flex flex-col items-center gap-2.5 mb-10 w-full">
+          <motion.span
+            initial={FADE_UP.initial}
+            animate={FADE_UP.animate}
+            transition={FADE_UP.transition(0.50)}
+            className="text-[10px] font-mono text-gray-500 uppercase tracking-[0.2em] font-bold"
+          >
             Current Focus
-          </span>
+          </motion.span>
           <div className="flex flex-wrap items-center justify-center gap-2 max-w-xl">
             {BIO_SUMMARY.currentFocus.map((focus, i) => (
-              <span 
-                key={i} 
+              <motion.span
+                key={i}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.54 + i * 0.06, ease: [0.16, 1, 0.3, 1] }}
                 className="px-2.5 py-1 bg-white/[0.03] border border-white/5 rounded text-xs font-mono text-cyan-100"
               >
                 {focus}
-              </span>
+              </motion.span>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* 6. CTA Buttons */}
         <motion.div 

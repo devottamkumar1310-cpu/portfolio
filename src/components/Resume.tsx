@@ -145,7 +145,7 @@ export default function Resume() {
               </div>
               
               <p className="text-gray-300 print:text-gray-800 text-sm sm:text-base font-light leading-relaxed font-sans">
-                Backend and AI systems engineer. Builds multi-tenant SaaS architectures, LLM-integrated decision layers, and production data pipelines on FastAPI, PostgreSQL, and Google Cloud.
+                Backend and AI systems engineer. Builds multi-tenant architectures, LLM-integrated decision layers, and data pipelines on FastAPI, PostgreSQL, and Google Cloud.
               </p>
 
               {/* Action buttons on screen, clean contacts list for screen & print */}
@@ -293,16 +293,16 @@ export default function Resume() {
                       </span>
                     </div>
                     <p className="text-xs text-cyan-400 print:text-cyan-700 font-semibold font-mono">
-                      Multi-Tenant AI Business Operating System
+                      Inventory Intelligence on a Multi-Tenant Decision Layer
                     </p>
                   </div>
 
                   <div className="flex items-center space-x-2">
                     <span className="text-xs text-gray-400 print:text-gray-650 font-mono font-semibold">
-                      2025 - Present
+                      2026
                     </span>
-                    <Link 
-                      to="/projects/eve" 
+                    <Link
+                      to="/projects/eve"
                       className="p-1.5 rounded-lg bg-white/5 border border-white/5 group-hover:border-cyan-500/30 group-hover:bg-cyan-500/10 text-gray-400 group-hover:text-cyan-300 transition-all shrink-0 print:hidden"
                       title="View Case Study"
                     >
@@ -314,23 +314,23 @@ export default function Resume() {
                 <ul className="list-none space-y-2 text-xs text-gray-300 print:text-gray-800 font-sans leading-relaxed pl-1">
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Architected a multi-tenant SaaS platform consolidating fragmented sales, inventory, and financial data into one decision layer.</span>
+                    <span>Architected and shipped inventory intelligence for Shopify fashion brands on a multi-tenant decision layer spanning sales, inventory, and financial data.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Engineered a stockout forecasting engine on sales-velocity and supplier lead-time models, cutting manual forecasting from hours to real-time.</span>
+                    <span>Implemented a semantic router compiling natural language to parameterized SQL; the LLM never reads raw rows, cutting cost and hallucination risk.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Implemented a semantic router compiling natural language into parameterized SQL, containing LLM cost and hallucination risk.</span>
+                    <span>Enforced tenant isolation in SQL via PostgreSQL row-level security and per-request JWT validation — zero cross-tenant reads.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Enforced tenant isolation at the SQL layer via PostgreSQL Row-Level Security and per-request JWT validation, guaranteeing zero cross-tenant reads.</span>
+                    <span>Engineered stockout forecasting and automated supplier reorder recommendations from sales-velocity and lead-time models, replacing hours of manual work with real-time indicators.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Deployed on FastAPI, Supabase, and serverless Cloud Run event routing, sustaining sub-100ms response times on core transactional APIs.</span>
+                    <span>Deployed on FastAPI, Supabase, and Cloud Run event routing, holding sub-100ms on core transactional APIs.</span>
                   </li>
                 </ul>
 
@@ -377,10 +377,10 @@ export default function Resume() {
 
                   <div className="flex items-center space-x-2">
                     <span className="text-xs text-gray-400 print:text-gray-650 font-mono font-semibold">
-                      2025 - Present
+                      2026 - Present
                     </span>
-                    <Link 
-                      to="/projects" 
+                    <Link
+                      to="/projects"
                       className="p-1 rounded text-gray-500 hover:text-white transition-all shrink-0 print:hidden"
                       title="View Projects"
                     >
@@ -392,23 +392,23 @@ export default function Resume() {
                 <ul className="list-none space-y-2 text-xs text-gray-300 print:text-gray-800 font-sans leading-relaxed pl-1">
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Building a constraint-based study planning system for JEE, GATE, UPSC, CAT, and NEET aspirants, replacing static schedules with continuously re-planned pathways.</span>
+                    <span>Building a constraint-based study planner for JEE, GATE, UPSC, CAT, and NEET aspirants, replacing static schedules with continuous re-planning.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Designed a behavioral profiling framework modeling learner pace, retention, and modality to drive plan generation.</span>
+                    <span>Designed a behavioral profiling framework across pace, retention, and modality to drive plan generation.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Engineered a constraint solver redistributing missed tasks without breaching daily capacity or syllabus deadlines.</span>
+                    <span>Engineered a constraint solver redistributing missed work while holding daily capacity and exam deadlines as hard bounds.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Implemented hybrid resource ranking weighted by comprehension scores, resolving cold-start gaps collaborative filtering could not cover.</span>
+                    <span>Implemented hybrid resource ranking weighted by per-topic comprehension scores, covering cold-start cases collaborative filtering misses.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-gray-500 print:text-gray-500 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-gray-500/70 print:bg-gray-500"></span>
-                    <span>Built the backend on FastAPI, PostgreSQL, and SQLAlchemy, with Google Gemini API structured outputs powering plan synthesis.</span>
+                    <span>Built the backend on FastAPI, PostgreSQL, and SQLAlchemy, with Google Gemini API structured outputs driving plan synthesis.</span>
                   </li>
                 </ul>
 

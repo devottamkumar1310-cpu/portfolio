@@ -4,19 +4,19 @@ export const PROJECTS: Project[] = [
   {
     id: "eve",
     title: "EVE",
-    tagline: "Multi-Tenant AI Business Operating System",
+    tagline: "Inventory Intelligence on a Multi-Tenant Decision Layer",
     category: "AI & Backend Systems",
     status: "Completed & Deployed",
     period: "2026",
     importanceLevel: "flagship",
-    description: "Multi-tenant SaaS system unifying sales, inventory, and financial data into one decision layer. The LLM compiles natural language into parameterized SQL instead of ingesting raw data; PostgreSQL RLS enforces tenant isolation at the database layer. FastAPI, Supabase, Google Gemini API, Cloud Run.",
+    description: "Inventory intelligence for Shopify fashion brands, built on a multi-tenant decision layer over sales, inventory, and finance data. The LLM compiles natural language into parameterized SQL — it never reads raw rows. PostgreSQL row-level security scopes every query to its tenant. FastAPI, Supabase, Google Gemini API, Cloud Run.",
     problem: [
-      "Small business founders operate in fragmented silos, jumping between distinct platforms for sales, inventory tracking, financial analytics, and client management. This lack of automated data aggregation results in delayed decision-making, unpredicted stockouts, and poor real-time financial visibility."
+      "Shopify fashion brands operate in fragmented silos, jumping between distinct platforms for sales, inventory tracking, financial analytics, and client management. This lack of automated data aggregation results in delayed decision-making, unpredicted stockouts, and poor real-time financial visibility."
     ],
-    motivation: "To build a single, unified executive command center that acts as an autonomous digital COO. By feeding raw transactional, inventory, and supply chain data into a central context engine, founders can interact with their business in plain natural language, anticipate inventory bottlenecks, and receive proactive, automated recommendations.",
-    solution: "EVE implements a real-time ingestion and analytics engine that aggregates multi-channel data. An LLM-powered COO Assistant processes human-language commands to run analytical queries, while predictive inventory models forecast supply disruptions and automate threshold alerts. The interface is presented via a high-performance, dark-mode dashboard.",
+    motivation: "Inventory is EVE's entry point; the layer underneath it is general. Raw transactional, inventory, and supply chain data feed a central context engine, so operators can query their business in plain natural language, anticipate inventory bottlenecks, and receive proactive, automated recommendations.",
+    solution: "EVE implements a real-time ingestion and analytics engine that aggregates multi-channel data. An LLM-powered assistant processes human-language commands to run analytical queries, while predictive inventory models forecast supply disruptions and automate threshold alerts. The interface is presented as a high-performance operator dashboard.",
     keyCapabilities: [
-      "Conversational AI COO Assistant using context-window injection for live querying",
+      "Conversational AI assistant using context-window injection for live querying",
       "Real-time Business Health Monitoring and executive summaries",
       "Predictive Stockout forecasting based on sales velocity and supplier lead times",
       "Multi-tenant Workspace Isolation with strict database access rules",
@@ -58,13 +58,13 @@ export const PROJECTS: Project[] = [
         solution: "Leveraged Supabase's native PostgreSQL Row-Level Security (RLS) policies. Created tenant-specific organization IDs and dynamically verified users' JWT tokens on every database request, validating the tenant identity at the SQL layer before returning any row."
       },
       {
-        title: "Context Optimization for AI COO",
+        title: "Context Optimization for the AI Assistant",
         problem: "Feeding large datasets directly to the Gemini API was expensive, slow, and risked hallucination or reaching context window limits during busy queries.",
         solution: "Implemented a structured semantic router. Instead of dumping raw data into the LLM, the model is used as a compiler to map natural language to specific data parameters or parameterized SQL templates. The backend executes the query locally and injects only the relevant tabular result back into the model for final natural language synthesis."
       }
     ],
     results: [
-      "Aggregated data across 3 core operational modules (AI COO, Inventory, Financials) in a single platform.",
+      "Aggregated data across 3 core operational modules (AI Assistant, Inventory, Financials) in a single platform.",
       "Orchestrated 2 independent AI agents managing query analysis and alert generation.",
       "Reduced manual inventory forecasting time from hours to instantaneous dashboard indicators.",
       "Achieved sub-100ms response times for core API transactional queries."
@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
     techStack: ["Next.js 15", "FastAPI", "PostgreSQL", "Google Gemini API", "Cloud Run"],
     githubLink: "https://github.com/devottamkumar1310-cpu",
     liveLink: "https://www.eveinventory.in",
-    vision: "To build a unified executive command center that acts as an intelligent COO, providing real-time forecasting and conversational queries."
+    vision: "To extend the inventory product into a unified decision layer across sales, inventory, and financial data, with real-time forecasting and conversational queries over each."
   },
   {
     id: "friday",
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     status: "Currently Building",
     period: "2026 - Present",
     importanceLevel: "major",
-    description: "Constraint-based study planning system for JEE, GATE, UPSC, CAT, and NEET aspirants. Models learner behavior across multiple dimensions and re-plans continuously, redistributing missed work within fixed daily capacity. FastAPI, PostgreSQL, Google Gemini API.",
+    description: "Constraint-based planning engine for competitive exam preparation. Models learner behavior across pace, retention, and modality. Reschedules on every missed task, holding daily capacity and exam deadlines as hard bounds. FastAPI, PostgreSQL, Google Gemini API.",
     problem: [
       "Traditional educational platforms offer rigid, one-size-fits-all curricula that ignore individual student learning behaviors, pacing, and cognitive styles. This mismatch leads to poor student engagement, high dropout rates in online courses, and study plans that don't adapt to how a student is actually progressing."
     ],

@@ -41,7 +41,16 @@ export default function Timeline() {
         </motion.div>
 
         {/* Dynamic Vertical Timeline */}
-        <div className="relative border-l border-white/5 ml-4 md:ml-32 space-y-8 py-4">
+        <div className="relative ml-4 md:ml-32 space-y-8 py-4">
+          {/* Animated line that draws from top on scroll-into-view */}
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-white/10 via-white/5 to-transparent pointer-events-none"
+            style={{ transformOrigin: "top" }}
+          />
           
           {TIMELINE_EVENTS.map((event, idx) => (
             <motion.div 
