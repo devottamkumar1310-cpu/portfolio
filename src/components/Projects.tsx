@@ -84,6 +84,7 @@ function ShowcaseGrid() {
   // Split projects based on layout hierarchy
   const eveProj = PROJECTS.find(p => p.id === "eve");
   const fridayProj = PROJECTS.find(p => p.id === "friday");
+  const slayersProj = PROJECTS.find(p => p.id === "slayers");
   const nasaProj = PROJECTS.find(p => p.id === "nasa-space-apps");
 
   return (
@@ -279,6 +280,97 @@ function ShowcaseGrid() {
               </motion.div>
             )}
 
+            {/* SECTION 2b: Products (SLAYERS) */}
+            {slayersProj && (
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: 0.075, ease: [0.16, 1, 0.3, 1] }}
+                className="space-y-3 flex flex-col"
+              >
+                <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest font-bold block">
+                  Products
+                </span>
+                <div className="flex-1 rounded-[24px] liquid-glass-card card-data p-6 flex flex-col justify-between group">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/10 text-[9px] text-gray-400 font-mono">
+                        {slayersProj.category}
+                      </span>
+                      {slayersProj.status && (
+                        <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-tight bg-emerald-500/10 text-emerald-450 border border-emerald-500/20">
+                          {slayersProj.status}
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-indigo-400 transition-colors">
+                        {slayersProj.title}
+                      </h3>
+                      <p className="text-xs text-gray-400 font-mono mt-0.5">
+                        {slayersProj.tagline}
+                      </p>
+                    </div>
+
+                    <p className="text-xs text-gray-400 leading-relaxed font-sans">
+                      {slayersProj.description}
+                    </p>
+
+                    <div className="space-y-1.5">
+                      <span className="text-[9px] font-mono text-gray-500 uppercase font-bold tracking-wider block">
+                        Capabilities
+                      </span>
+                      <ul className="space-y-1">
+                        {slayersProj.keyCapabilities?.slice(0, 3).map((cap, i) => (
+                          <li key={i} className="flex items-start space-x-1.5 text-xs text-gray-400">
+                            <Check className="h-3 w-3 text-indigo-400 shrink-0 mt-0.5" />
+                            <span className="font-sans leading-tight text-[11.5px]">{cap}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="pt-6 flex items-center justify-between border-t border-white/5 mt-4">
+                    <div className="flex flex-wrap gap-1">
+                      {slayersProj.techStack.map(tech => (
+                        <span key={tech} className="px-1.5 py-0.5 bg-white/[0.02] text-[8px] text-gray-450 font-mono border border-white/5 rounded">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center space-x-2 shrink-0">
+                      {slayersProj.githubLink && (
+                        <a
+                          href={slayersProj.githubLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          title="View Repository"
+                          className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.03] hover:bg-white/10 text-gray-400 hover:text-white transition-all cursor-pointer border border-white/10"
+                        >
+                          <Github className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                      {slayersProj.liveLink && (
+                        <a
+                          href={slayersProj.liveLink}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center justify-center space-x-1 px-3 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 text-[11px] font-bold transition-all cursor-pointer border border-indigo-500/20"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
             {/* SECTION 3: Achievements & Challenges (NASA Space Apps) */}
             {nasaProj && (
               <motion.div 
@@ -286,7 +378,7 @@ function ShowcaseGrid() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-3 flex flex-col"
+                className="space-y-3 flex flex-col md:col-span-2"
               >
                 <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest font-bold block">
                   Achievements & Challenges
