@@ -141,6 +141,66 @@ export const PROJECTS: Project[] = [
     currentProgress: "Focusing on the Scheduling Engine, Assessment Framework, Recommendation System, Analytics Dashboard, and Planning Intelligence Layer."
   },
   {
+    id: "slayers",
+    title: "SLAYERS",
+    tagline: "AI Visual Research & Asset Sourcing Engine",
+    category: "AI & Retrieval Systems",
+    status: "Completed & Deployed",
+    period: "2026",
+    importanceLevel: "major",
+    description: "SLAYERS turns a video script into a ready-to-use visual research board. It segments narration into timed scenes, classifies what each moment needs (product UI, logo, B-roll, chart, etc.), searches multiple asset providers concurrently, and ranks every candidate with an explainable 0-100 relevance score — never a black-box number. FastAPI, SQLAlchemy, Next.js 14.",
+    problem: [
+      "Video producers and researchers manually scrub scripts scene-by-scene to figure out what visual asset each moment needs, then repeat the same keyword search across multiple stock and archive providers by hand, sifting through irrelevant or low-quality results with no way to explain why a given asset was chosen over another."
+    ],
+    motivation: "The interesting problem wasn't UI — it was retrieval quality. Naive keyword search on providers like Wikimedia Commons returned scanned PDFs instead of screenshots, because long queries only match documents with a full text layer. Getting from noisy keyword matching to intent-aware, explainable ranking was the core engineering challenge.",
+    solution: "LAYERS segments narration into timed scenes, classifies the visual intent of each moment (product UI, logo, B-roll, chart, etc.), and searches multiple asset providers concurrently. Every candidate is scored 0-100 with an explainable breakdown instead of an opaque relevance number, and intent-aware type filtering prevents a document from outranking a screenshot on keyword overlap alone.",
+    keyCapabilities: [
+      "Script segmentation into timed scenes with per-scene visual intent classification",
+      "Concurrent search across multiple asset providers (including Wikimedia Commons)",
+      "Explainable 0-100 relevance scoring for every candidate asset",
+      "Intent-aware type filtering (screenshots vs. documents vs. logos vs. B-roll)",
+      "Entity extraction rebuilt to avoid full-text-layer bias in document-heavy sources"
+    ],
+    engineeringHighlights: [
+      "Rebuilt entity extraction pipeline to stop naive keyword search from surfacing scanned PDFs over screenshots.",
+      "Intent-aware type filtering layer so document assets can't outrank image assets purely on keyword overlap.",
+      "Concurrent multi-provider search orchestration to keep board generation fast under real script loads.",
+      "Explainable scoring model producing a transparent 0-100 relevance breakdown per asset, not a black-box number."
+    ],
+    techStackBreakdown: [
+      {
+        category: "Frontend",
+        technologies: ["Next.js 14", "TypeScript", "Tailwind CSS"]
+      },
+      {
+        category: "Backend",
+        technologies: ["FastAPI", "Python", "SQLAlchemy"]
+      },
+      {
+        category: "Infrastructure",
+        technologies: ["Render", "Vercel"]
+      }
+    ],
+    technicalChallenges: [
+      {
+        title: "Retrieval Quality on Long-Query Keyword Search",
+        problem: "Naive keyword search on Wikimedia Commons returned scanned PDFs instead of screenshots, because long queries generated from scene descriptions only match documents with a full text layer — image assets with sparse metadata lost on raw keyword overlap.",
+        solution: "Rebuilt entity extraction to pull out the specific, high-signal terms driving each scene's intent, and added intent-aware type filtering so a document can't outrank a screenshot purely because it has more matchable text. Measured before/after on the same script: 0 recommended-quality assets and 67% document contamination before, 13 recommended and 0% contamination after."
+      }
+    ],
+    results: [
+      "Went from 0 recommended-quality assets to 13 recommended assets on the same benchmark script.",
+      "Eliminated document contamination entirely: 67% down to 0% on the same script.",
+      "Measured before/after on real pipeline output, not estimated."
+    ],
+    lessonsLearned: "SLAYERS was a reminder that retrieval quality problems are rarely UI problems — the fix lived in entity extraction and intent-aware filtering, not in the search interface. An explainable score also proved more useful for debugging and trust than a single opaque relevance number.",
+    // Backwards compatibility fields for Resume/Header
+    techStack: ["FastAPI", "SQLAlchemy", "Next.js 14", "TypeScript", "Tailwind CSS"],
+    githubLink: "https://github.com/devottamkumar1310-cpu/Slayers",
+    liveLink: "https://slayers-amber.vercel.app/",
+    vision: "Extend the explainable, intent-aware retrieval layer beyond video research boards to any workflow that needs to source and justify the right visual asset from noisy multi-provider search."
+  },
+  {
     id: "nasa-space-apps",
     title: "NASA Space Apps Challenge",
     tagline: "Collaborative Hackathon Project & Engineering Experience",

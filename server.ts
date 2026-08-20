@@ -33,13 +33,31 @@ function getGeminiClient(): GoogleGenAI {
 }
 
 // Personal AI Portfolio Assistant endpoint
+const MAX_CHAT_MESSAGE_LENGTH = 2000;
+const chatIpCache = new Map<string, number>();
+const CHAT_RATE_LIMIT_COOLDOWN = 5 * 1000; // 5 seconds between chat turns per IP
+
 app.post("/api/chat", async (req, res) => {
   const { message, history } = req.body;
-  
-  if (!message) {
+
+  if (!message || typeof message !== "string" || !message.trim()) {
     res.status(400).json({ error: "Message is required" });
     return;
   }
+
+  if (message.length > MAX_CHAT_MESSAGE_LENGTH) {
+    res.status(400).json({ error: `Message exceeds maximum length of ${MAX_CHAT_MESSAGE_LENGTH} characters.` });
+    return;
+  }
+
+  const chatIp = (req.ip || req.headers["x-forwarded-for"] || "unknown").toString();
+  const chatNow = Date.now();
+  const lastChatTime = chatIpCache.get(chatIp);
+  if (lastChatTime && chatNow - lastChatTime < CHAT_RATE_LIMIT_COOLDOWN) {
+    res.status(429).json({ error: "Too many requests. Please slow down." });
+    return;
+  }
+  chatIpCache.set(chatIp, chatNow);
 
   const systemInstruction = 
     "You are the AI Portfolio Assistant representing Devottam Kumar, a Computer Science & Data Analytics student " +
@@ -101,12 +119,15 @@ app.post("/api/chat", async (req, res) => {
     // Construct rich contents list from client chat history
     const contents: any[] = [];
     if (history && Array.isArray(history)) {
-      history.slice(-10).forEach((item: any) => {
-        contents.push({
-          role: item.role === "user" ? "user" : "model",
-          parts: [{ text: item.text }],
+      history
+        .slice(-10)
+        .filter((item: any) => item && typeof item.text === "string")
+        .forEach((item: any) => {
+          contents.push({
+            role: item.role === "user" ? "user" : "model",
+            parts: [{ text: String(item.text).slice(0, MAX_CHAT_MESSAGE_LENGTH) }],
+          });
         });
-      });
     }
     contents.push({
       role: "user",
@@ -151,8 +172,13 @@ app.post("/api/contact", async (req, res) => {
     }
   }
 
-  // 2. Validate required fields
-  if (!name || !email || !message) {
+  // 2. Validate required fields and types
+  if (
+    typeof name !== "string" || !name.trim() ||
+    typeof email !== "string" || !email.trim() ||
+    typeof message !== "string" || !message.trim() ||
+    (company !== undefined && typeof company !== "string")
+  ) {
     res.status(400).json({ error: "Missing required fields: Name, Email, and Message are required." });
     return;
   }
@@ -161,6 +187,12 @@ app.post("/api/contact", async (req, res) => {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
     res.status(400).json({ error: "Invalid email format." });
+    return;
+  }
+
+  // 3b. Length limits to bound payload/email size
+  if (name.length > 200 || email.length > 200 || (company && company.length > 200) || message.length > 5000) {
+    res.status(400).json({ error: "One or more fields exceed the maximum allowed length." });
     return;
   }
 

@@ -29,8 +29,13 @@ export default async function handler(req: any, res: any) {
     }
   }
 
-  // 2. Validate required fields
-  if (!name || !email || !message) {
+  // 2. Validate required fields and types
+  if (
+    typeof name !== 'string' || !name.trim() ||
+    typeof email !== 'string' || !email.trim() ||
+    typeof message !== 'string' || !message.trim() ||
+    (company !== undefined && typeof company !== 'string')
+  ) {
     return res.status(400).json({ error: 'Missing required fields: Name, Email, and Message are required.' });
   }
 
@@ -38,6 +43,11 @@ export default async function handler(req: any, res: any) {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
     return res.status(400).json({ error: 'Invalid email format.' });
+  }
+
+  // 3b. Length limits to bound payload/email size
+  if (name.length > 200 || email.length > 200 || (company && company.length > 200) || message.length > 5000) {
+    return res.status(400).json({ error: 'One or more fields exceed the maximum allowed length.' });
   }
 
   // 4. Sanitize inputs to prevent basic scripting injections
