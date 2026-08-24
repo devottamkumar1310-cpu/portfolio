@@ -17,6 +17,7 @@ import Footer from "./components/Footer";
 import AdminDashboard from "./components/admin/AdminDashboard";
 
 import About from "./components/About";
+import SEOHead from "./components/SEOHead";
 
 export type TabId = "home" | "projects" | "certificates" | "resume" | "contact" | "admin";
 
@@ -76,6 +77,11 @@ function AppContent() {
               <Routes>
                 <Route path="/" element={
                   <div className="space-y-6">
+                    <SEOHead
+                      title="Devottam Kumar | AI &amp; Backend Systems Engineer"
+                      description="Devottam Kumar — AI &amp; Backend Systems Engineer and Computer Science &amp; Data Analytics student at IIT Patna. Creator of EVE (Multi-Tenant Inventory Intelligence) and FRIDAY (Adaptive Study Planner). View portfolio."
+                      canonicalPath="/"
+                    />
                     <Hero onTabChange={(tab: "projects" | "resume") => handleTabChange(tab)} />
                     <About />
                     <Projects />
@@ -92,10 +98,46 @@ function AppContent() {
                 <Route path="/projects/:slug" element={<Projects />} />
 
                 {/* Nav views */}
-                <Route path="/certificates" element={<Certificates />} />
-                <Route path="/certificates/:id" element={<Certificates />} />
-                <Route path="/resume" element={<Resume />} />
-                <Route path="/contact" element={<Contact />} />
+                <Route path="/certificates" element={
+                  <>
+                    <SEOHead
+                      title="Certificates &amp; Verification | Devottam Kumar"
+                      description="Verified credentials and hackathon certificates for Devottam Kumar, including NASA Space Apps Challenge 2025."
+                      canonicalPath="/certificates"
+                    />
+                    <Certificates />
+                  </>
+                } />
+                <Route path="/certificates/:id" element={
+                  <>
+                    <SEOHead
+                      title="Certificate Verification | Devottam Kumar"
+                      description="Verified credential details and proof of achievement for Devottam Kumar."
+                      canonicalPath="/certificates"
+                    />
+                    <Certificates />
+                  </>
+                } />
+                <Route path="/resume" element={
+                  <>
+                    <SEOHead
+                      title="Resume | Devottam Kumar — AI &amp; Backend Systems Engineer"
+                      description="Official resume and engineering credentials of Devottam Kumar — CS &amp; Data Analytics Student at IIT Patna specializing in AI backends, multi-tenant architectures, and FastAPI."
+                      canonicalPath="/resume"
+                    />
+                    <Resume />
+                  </>
+                } />
+                <Route path="/contact" element={
+                  <>
+                    <SEOHead
+                      title="Contact | Devottam Kumar"
+                      description="Get in touch with Devottam Kumar — AI &amp; Backend Systems Engineer at IIT Patna. Open for engineering roles, technical collaborations, and product discussions."
+                      canonicalPath="/contact"
+                    />
+                    <Contact />
+                  </>
+                } />
                 <Route path="/admin" element={<AdminDashboard />} />
 
                 {/* Wildcard 404 handler */}

@@ -3,44 +3,79 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Devottam Kumar | Student Portfolio Platform</title>
+    <title>Devottam Kumar | AI &amp; Backend Systems Engineer</title>
     
     <!-- Meta tags for SEO -->
-    <meta name="description" content="Devottam Kumar — IIT Patna Computer Science & Data Analytics student building AI-powered SaaS products, full-stack applications, intelligent systems, and modern web experiences." />
+    <meta name="description" content="Devottam Kumar — AI &amp; Backend Systems Engineer and Computer Science &amp; Data Analytics student at IIT Patna. Creator of EVE (Multi-Tenant Inventory Intelligence) and FRIDAY (Adaptive Study Planner). View portfolio." />
     <meta name="author" content="Devottam Kumar" />
-    <meta name="keywords" content="Devottam Kumar, IIT Patna, Computer Science, Data Analytics, Software Engineer, Portfolio, EVE AI, COO Platform, React, TypeScript, Node.js" />
+    <meta name="keywords" content="Devottam Kumar, IIT Patna, AI Engineer, Backend Systems Engineer, EVE, FRIDAY, FastAPI, PostgreSQL, Google Cloud, Multi-Tenant SaaS, Data Analytics" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.devottamkumar.in/" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Devottam Kumar | Student Portfolio Platform" />
-    <meta property="og:description" content="Devottam Kumar — IIT Patna Computer Science & Data Analytics student building AI-powered SaaS products, full-stack applications, intelligent systems, and modern web experiences." />
-    <meta property="og:url" content="https://devottamkumar.in" />
-    <meta property="og:image" content="https://devottamkumar.in/og-image.jpg" />
+    <meta property="og:title" content="Devottam Kumar | AI &amp; Backend Systems Engineer" />
+    <meta property="og:description" content="Devottam Kumar — AI &amp; Backend Systems Engineer and Computer Science &amp; Data Analytics student at IIT Patna. Creator of EVE (Multi-Tenant Inventory Intelligence) and FRIDAY (Adaptive Study Planner). View portfolio." />
+    <meta property="og:url" content="https://www.devottamkumar.in/" />
+    <meta property="og:image" content="https://www.devottamkumar.in/assets/eve_landing.png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Devottam Kumar | Student Portfolio Platform" />
-    <meta name="twitter:description" content="Devottam Kumar — IIT Patna Computer Science & Data Analytics student building AI-powered SaaS products, full-stack applications, intelligent systems, and modern web experiences." />
-    <meta name="twitter:image" content="https://devottamkumar.in/og-image.jpg" />
+    <meta name="twitter:title" content="Devottam Kumar | AI &amp; Backend Systems Engineer" />
+    <meta name="twitter:description" content="Devottam Kumar — AI &amp; Backend Systems Engineer and Computer Science &amp; Data Analytics student at IIT Patna. Creator of EVE (Multi-Tenant Inventory Intelligence) and FRIDAY (Adaptive Study Planner). View portfolio." />
+    <meta name="twitter:image" content="https://www.devottamkumar.in/assets/eve_landing.png" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- Structured Data (Schema.org Person & WebSite JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Devottam Kumar",
-        "url": "https://devottamkumar.in",
-        "image": "https://devottamkumar.in/og-image.jpg",
-        "sameAs": [
-          "https://github.com/devottamkumar",
-          "https://linkedin.com/in/devottamkumar"
-        ],
-        "jobTitle": "Software Engineer & AI Systems Builder",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "IIT Patna"
-        },
-        "description": "Devottam Kumar is a CS & Data Analytics student at IIT Patna building AI business operating systems and scalable backend infrastructures."
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.devottamkumar.in/#person",
+            "name": "Devottam Kumar",
+            "url": "https://www.devottamkumar.in/",
+            "image": "https://www.devottamkumar.in/assets/eve_landing.png",
+            "jobTitle": "AI & Backend Systems Engineer",
+            "alumniOf": {
+              "@type": "EducationalOrganization",
+              "name": "IIT Patna",
+              "url": "https://www.iitp.ac.in/"
+            },
+            "sameAs": [
+              "https://github.com/devottamkumar1310-cpu",
+              "https://www.linkedin.com/in/devottamkumar/",
+              "https://www.devottamkumar.in/"
+            ],
+            "knowsAbout": [
+              "Backend Engineering",
+              "AI Systems",
+              "Multi-Tenant SaaS",
+              "LLM-integrated systems",
+              "FastAPI",
+              "PostgreSQL",
+              "Google Cloud",
+              "Intelligent decision systems"
+            ],
+            "description": "Devottam Kumar is an AI & Backend Systems Engineer and Computer Science & Data Analytics student at IIT Patna, architecting multi-tenant SaaS decision layers, constraint-based planners, and intelligent software systems."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.devottamkumar.in/#website",
+            "name": "Devottam Kumar",
+            "url": "https://www.devottamkumar.in/",
+            "publisher": {
+              "@id": "https://www.devottamkumar.in/#person"
+            },
+            "author": {
+              "@id": "https://www.devottamkumar.in/#person"
+            }
+          }
+        ]
       }
     </script>
   </head>
@@ -49,4 +84,3 @@
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devottamkumar.in/sitemap.xml
+Sitemap: https://www.devottamkumar.in/sitemap.xml

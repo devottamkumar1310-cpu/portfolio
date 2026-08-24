@@ -257,5 +257,23 @@ export const PROJECTS: Project[] = [
       "Debugging client-side code and improving cross-browser compatibility",
       "Supporting technical presentation formulation for evaluation panels"
     ]
+  },
+  {
+    id: "slayers",
+    title: "Slayers",
+    tagline: "Interactive Web Application & Frontend Architecture",
+    category: "Web & Software Architecture",
+    status: "Completed & Deployed",
+    period: "2025",
+    importanceLevel: "supporting",
+    description: "Interactive web application built with modern TypeScript and responsive UI component structures, hosted on Vercel.",
+    keyCapabilities: [
+      "Responsive UI component layout and styling",
+      "Client-side state management and user interactions",
+      "Clean architecture with modular TypeScript design"
+    ],
+    techStack: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
+    githubLink: "https://github.com/devottamkumar1310-cpu/Slayers",
+    liveLink: "https://slayers-amber.vercel.app/"
   }
 ];

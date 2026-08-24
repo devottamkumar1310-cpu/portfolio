@@ -7,7 +7,7 @@ export const BIO_SUMMARY = {
   emailRaw: "devottamkumar7@gmail.com",
   emailHref: "mailto:devottamkumar7@gmail.com",
   github: "https://github.com/devottamkumar1310-cpu",
-  linkedin: "https://www.linkedin.com/in/devottamkumar",
+  linkedin: "https://www.linkedin.com/in/devottamkumar/",
   institution: "IIT Patna",
   educationDegree: "B.Sc. Computer Science & Data Analytics",
   expectedGraduation: "2028",

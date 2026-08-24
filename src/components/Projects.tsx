@@ -28,6 +28,7 @@ import {
   ChevronRight,
   Maximize2
 } from "lucide-react";
+import SEOHead from "./SEOHead";
 import { PROJECTS } from "../data";
 
 const SectionHeading = ({ title, icon: Icon, color = "text-cyan-400" }: { title: string, icon?: any, color?: string }) => (
@@ -52,10 +53,15 @@ export default function Projects() {
   if (slug) {
     const project = PROJECTS.find((p) => p.id === slug);
 
-    if (!project || project.id !== "eve") {
+    if (!project) {
       return (
         <div className="py-24 text-center space-y-6">
-          <h2 className="text-3xl font-bold text-white">Case Study Not Available</h2>
+          <SEOHead
+            title="Project Not Found | Devottam Kumar"
+            description="The requested project case study could not be found."
+            canonicalPath={`/projects/${slug}`}
+          />
+          <h2 className="text-3xl font-bold text-white">Case Study Not Found</h2>
           <p className="text-gray-400 text-sm max-w-md mx-auto">
             This project does not have a dedicated case study page.
           </p>
@@ -89,6 +95,11 @@ function ShowcaseGrid() {
 
   return (
     <section id="projects" className="py-12 border-t border-white/5 text-left relative z-10">
+      <SEOHead
+        title="Products & Systems | Devottam Kumar — AI & Backend Systems Engineer"
+        description="Explore production-grade SaaS engines, AI study planners, and telemetry systems engineered by Devottam Kumar (IIT Patna)."
+        canonicalPath="/projects"
+      />
       <div className="max-w-4xl mx-auto space-y-12">
         
         {/* Section Header */}
@@ -771,8 +782,31 @@ function CaseStudyView({ project }: { project: any }) {
   const glowBorderClass = isEve ? "border-cyan-500/20" : project.id === "friday" ? "border-cyan-500/10" : "border-violet-500/10";
   const glowBgClass = isEve ? "bg-cyan-500/5" : project.id === "friday" ? "bg-cyan-500/5" : "bg-violet-500/5";
 
+  const projectJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": project.title,
+    "description": project.description,
+    "applicationCategory": project.category,
+    "operatingSystem": "Web",
+    "author": {
+      "@type": "Person",
+      "name": "Devottam Kumar",
+      "url": "https://www.devottamkumar.in/"
+    },
+    "url": `https://www.devottamkumar.in/projects/${project.id}`
+  };
+
   return (
     <div className="py-8 space-y-10 text-left relative z-10">
+      <SEOHead
+        title={`${project.title} — ${project.tagline || project.category} | Devottam Kumar`}
+        description={`${project.title}: ${project.description}`}
+        canonicalPath={`/projects/${project.id}`}
+        ogImage={project.screenshots?.[0] ? `https://www.devottamkumar.in${project.screenshots[0]}` : "https://www.devottamkumar.in/assets/eve_landing.png"}
+        ogType="article"
+        jsonLd={projectJsonLd}
+      />
       
       {/* Back button */}
       <div>
@@ -851,181 +885,203 @@ function CaseStudyView({ project }: { project: any }) {
       />
 
       {/* 3. PROBLEM & 4. MOTIVATION */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="p-6 rounded-2xl bg-red-950/[0.02] border border-red-950/10 space-y-2">
-          <SectionHeading title="The Problem" icon={AlertCircle} color="text-red-400" />
-          <div className="text-sm text-gray-350 leading-relaxed font-sans space-y-2">
-            {Array.isArray(project.problem)
-              ? project.problem.map((p: string, i: number) => <p key={i}>{p}</p>)
-              : <p>{project.problem}</p>}
-          </div>
-        </div>
+      {(project.problem || project.motivation) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {project.problem && (
+            <div className="p-6 rounded-2xl bg-red-950/[0.02] border border-red-950/10 space-y-2">
+              <SectionHeading title="The Problem" icon={AlertCircle} color="text-red-400" />
+              <div className="text-sm text-gray-350 leading-relaxed font-sans space-y-2">
+                {Array.isArray(project.problem)
+                  ? project.problem.map((p: string, i: number) => <p key={i}>{p}</p>)
+                  : <p>{project.problem}</p>}
+              </div>
+            </div>
+          )}
 
-        <div className="p-6 rounded-2xl bg-indigo-950/[0.02] border border-indigo-950/10 space-y-2">
-          <SectionHeading title="The Motivation" icon={Eye} color="text-indigo-400" />
-          <p className="text-sm text-gray-350 leading-relaxed font-sans">
-            {project.motivation}
-          </p>
+          {project.motivation && (
+            <div className="p-6 rounded-2xl bg-indigo-950/[0.02] border border-indigo-950/10 space-y-2">
+              <SectionHeading title="The Motivation" icon={Eye} color="text-indigo-400" />
+              <p className="text-sm text-gray-350 leading-relaxed font-sans">
+                {project.motivation}
+              </p>
+            </div>
+          )}
         </div>
-      </div>
+      )}
 
       {/* 5. SOLUTION */}
-      <div className="p-6 rounded-2xl bg-white/[0.01] border border-white/5 space-y-2">
-        <SectionHeading title="The Solution" icon={Sparkles} color="text-emerald-400" />
-        <p className="text-sm text-gray-350 leading-relaxed font-sans">
-          {project.solution}
-        </p>
-      </div>
+      {project.solution && (
+        <div className="p-6 rounded-2xl bg-white/[0.01] border border-white/5 space-y-2">
+          <SectionHeading title="The Solution" icon={Sparkles} color="text-emerald-400" />
+          <p className="text-sm text-gray-350 leading-relaxed font-sans">
+            {project.solution}
+          </p>
+        </div>
+      )}
 
       {/* KEY CAPABILITIES */}
-      <div className="space-y-4">
-        <SectionHeading title="Key Capabilities" icon={Layers} color={accentColor} />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {project.keyCapabilities?.map((cap: string, i: number) => (
-            <div key={i} className="p-4 rounded-xl bg-white/[0.008] border border-white/5 hover:border-white/10 transition-colors flex items-start space-x-3">
-              <div className="w-5 h-5 rounded bg-white/5 flex items-center justify-center shrink-0 mt-0.5">
-                <Check className={`h-3 w-3 ${accentColor}`} />
+      {project.keyCapabilities && project.keyCapabilities.length > 0 && (
+        <div className="space-y-4">
+          <SectionHeading title="Key Capabilities" icon={Layers} color={accentColor} />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {project.keyCapabilities.map((cap: string, i: number) => (
+              <div key={i} className="p-4 rounded-xl bg-white/[0.008] border border-white/5 hover:border-white/10 transition-colors flex items-start space-x-3">
+                <div className="w-5 h-5 rounded bg-white/5 flex items-center justify-center shrink-0 mt-0.5">
+                  <Check className={`h-3 w-3 ${accentColor}`} />
+                </div>
+                <span className="text-xs text-gray-300 font-sans leading-relaxed">{cap}</span>
               </div>
-              <span className="text-xs text-gray-300 font-sans leading-relaxed">{cap}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 6. ENGINEERING HIGHLIGHTS */}
-      <div className="space-y-4">
-        <SectionHeading title="Engineering Highlights" icon={FileCode} color={accentColor} />
-        <div className="grid grid-cols-1 gap-3">
-          {project.engineeringHighlights?.map((highlight: string, i: number) => (
-            <div key={i} className="p-4 rounded-xl bg-white/[0.005] border border-white/5 flex items-start space-x-3">
-              <div className="w-6 h-6 rounded-full bg-cyan-950/20 border border-cyan-500/10 flex items-center justify-center shrink-0 text-xs font-mono text-cyan-400">
-                {i + 1}
+      {project.engineeringHighlights && project.engineeringHighlights.length > 0 && (
+        <div className="space-y-4">
+          <SectionHeading title="Engineering Highlights" icon={FileCode} color={accentColor} />
+          <div className="grid grid-cols-1 gap-3">
+            {project.engineeringHighlights.map((highlight: string, i: number) => (
+              <div key={i} className="p-4 rounded-xl bg-white/[0.005] border border-white/5 flex items-start space-x-3">
+                <div className="w-6 h-6 rounded-full bg-cyan-950/20 border border-cyan-500/10 flex items-center justify-center shrink-0 text-xs font-mono text-cyan-400">
+                  {i + 1}
+                </div>
+                <span className="text-xs text-gray-350 font-sans leading-relaxed">{highlight}</span>
               </div>
-              <span className="text-xs text-gray-350 font-sans leading-relaxed">{highlight}</span>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* 7. SYSTEM ARCHITECTURE & 8. TECH STACK BREAKDOWN */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {/* System Architecture layered visualization */}
-        <div className="md:col-span-7 space-y-4">
-          <SectionHeading title="System Architecture" icon={Server} color={accentColor} />
-          
-          <div className="space-y-3">
-            {project.techStackBreakdown?.map((layer: any, i: number) => {
-              const layerIcons = [Layout, Terminal, Database, Brain, Map];
-              const LayerIcon = layerIcons[i % layerIcons.length];
+      {project.techStackBreakdown && project.techStackBreakdown.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* System Architecture layered visualization */}
+          <div className="md:col-span-7 space-y-4">
+            <SectionHeading title="System Architecture" icon={Server} color={accentColor} />
+            
+            <div className="space-y-3">
+              {project.techStackBreakdown.map((layer: any, i: number) => {
+                const layerIcons = [Layout, Terminal, Database, Brain, Map];
+                const LayerIcon = layerIcons[i % layerIcons.length];
 
-              return (
-                <div key={i} className="p-4 rounded-xl bg-gradient-to-r from-white/[0.01] to-transparent border border-white/5 flex items-center justify-between group hover:border-white/10 transition-all">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0">
-                      <LayerIcon className={`h-4 w-4 ${accentColor}`} />
+                return (
+                  <div key={i} className="p-4 rounded-xl bg-gradient-to-r from-white/[0.01] to-transparent border border-white/5 flex items-center justify-between group hover:border-white/10 transition-all">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0">
+                        <LayerIcon className={`h-4 w-4 ${accentColor}`} />
+                      </div>
+                      <div>
+                        <span className="text-xs font-bold text-white block tracking-tight">
+                          {layer.category} Layer
+                        </span>
+                        <span className="text-[10px] font-mono text-gray-500">
+                          Module component {i + 1}
+                        </span>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-xs font-bold text-white block tracking-tight">
-                        {layer.category} Layer
-                      </span>
-                      <span className="text-[10px] font-mono text-gray-500">
-                        Module component {i + 1}
-                      </span>
+                    <div className="flex flex-wrap justify-end gap-1.5 max-w-[200px]">
+                      {layer.technologies.slice(0, 2).map((tech: string) => (
+                        <span key={tech} className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/10 text-[9px] text-gray-300 font-mono">
+                          {tech}
+                        </span>
+                      ))}
                     </div>
                   </div>
-                  <div className="flex flex-wrap justify-end gap-1.5 max-w-[200px]">
-                    {layer.technologies.slice(0, 2).map((tech: string) => (
-                      <span key={tech} className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/10 text-[9px] text-gray-300 font-mono">
-                        {tech}
-                      </span>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Structured Tech Stack Breakdown */}
+          <div className="md:col-span-5 space-y-4">
+            <SectionHeading title="Tech Stack Breakdown" icon={Database} color={accentColor} />
+            <div className="p-5 rounded-2xl bg-white/[0.01] border border-white/5 space-y-4">
+              {project.techStackBreakdown.map((stack: any) => (
+                <div key={stack.category} className="space-y-1 border-b border-white/5 last:border-0 pb-3 last:pb-0">
+                  <span className="text-[10px] font-mono text-gray-550 uppercase tracking-widest font-bold block">
+                    {stack.category}
+                  </span>
+                  <div className="flex flex-wrap gap-1.5 mt-1">
+                    {stack.technologies.map((tech: string) => (
+                      <TechBadge key={tech} tech={tech} />
                     ))}
                   </div>
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
         </div>
-
-        {/* Structured Tech Stack Breakdown */}
-        <div className="md:col-span-5 space-y-4">
-          <SectionHeading title="Tech Stack Breakdown" icon={Database} color={accentColor} />
-          <div className="p-5 rounded-2xl bg-white/[0.01] border border-white/5 space-y-4">
-            {project.techStackBreakdown?.map((stack: any) => (
-              <div key={stack.category} className="space-y-1 border-b border-white/5 last:border-0 pb-3 last:pb-0">
-                <span className="text-[10px] font-mono text-gray-550 uppercase tracking-widest font-bold block">
-                  {stack.category}
-                </span>
-                <div className="flex flex-wrap gap-1.5 mt-1">
-                  {stack.technologies.map((tech: string) => (
-                    <TechBadge key={tech} tech={tech} />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      )}
 
       {/* 9. TECHNICAL CHALLENGES */}
-      <div className="space-y-4">
-        <SectionHeading title="Technical Challenges" icon={ShieldCheck} color={accentColor} />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {project.technicalChallenges?.map((challenge: any, i: number) => (
-            <div key={i} className="p-6 rounded-2xl bg-white/[0.01] border border-white/5 space-y-4 flex flex-col justify-between">
-              <div className="space-y-2">
-                <h4 className="text-sm font-bold text-white flex items-center space-x-2">
-                  <span className="w-1.5 h-1.5 bg-red-400 rounded-full shrink-0" />
-                  <span>{challenge.title}</span>
-                </h4>
-                
-                <div className="space-y-2 font-sans text-xs">
-                  <div className="space-y-0.5">
-                    <span className="font-mono text-[9px] text-red-400 font-bold uppercase tracking-wider block">The Challenge:</span>
-                    <p className="text-gray-400 leading-relaxed">{challenge.problem}</p>
-                  </div>
-                  <div className="space-y-0.5 pt-2 border-t border-white/5">
-                    <span className="font-mono text-[9px] text-emerald-450 font-bold uppercase tracking-wider block">The Resolution:</span>
-                    <p className="text-gray-300 leading-relaxed">{challenge.solution}</p>
+      {project.technicalChallenges && project.technicalChallenges.length > 0 && (
+        <div className="space-y-4">
+          <SectionHeading title="Technical Challenges" icon={ShieldCheck} color={accentColor} />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {project.technicalChallenges.map((challenge: any, i: number) => (
+              <div key={i} className="p-6 rounded-2xl bg-white/[0.01] border border-white/5 space-y-4 flex flex-col justify-between">
+                <div className="space-y-2">
+                  <h4 className="text-sm font-bold text-white flex items-center space-x-2">
+                    <span className="w-1.5 h-1.5 bg-red-400 rounded-full shrink-0" />
+                    <span>{challenge.title}</span>
+                  </h4>
+                  
+                  <div className="space-y-2 font-sans text-xs">
+                    <div className="space-y-0.5">
+                      <span className="font-mono text-[9px] text-red-400 font-bold uppercase tracking-wider block">The Challenge:</span>
+                      <p className="text-gray-400 leading-relaxed">{challenge.problem}</p>
+                    </div>
+                    <div className="space-y-0.5 pt-2 border-t border-white/5">
+                      <span className="font-mono text-[9px] text-emerald-450 font-bold uppercase tracking-wider block">The Resolution:</span>
+                      <p className="text-gray-300 leading-relaxed">{challenge.solution}</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* 10. RESULTS & 11. LESSONS LEARNED */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-        {/* Results with metrics */}
-        <div className="md:col-span-7 space-y-4">
-          <SectionHeading title="Project Results" icon={Gauge} color={accentColor} />
-          <div className="grid grid-cols-1 gap-3">
-            {project.results?.map((res: string, i: number) => (
-              <div key={i} className="p-4 rounded-xl bg-white/[0.008] border border-white/5 flex items-start space-x-3">
-                <div className="w-5 h-5 rounded bg-cyan-950/20 border border-cyan-500/20 flex items-center justify-center shrink-0 mt-0.5">
-                  <Activity className="h-3 w-3 text-cyan-400" />
-                </div>
-                <span className="text-xs text-gray-300 font-sans leading-relaxed">
-                  {res}
-                </span>
               </div>
             ))}
           </div>
         </div>
+      )}
 
-        {/* Lessons Learned */}
-        <div className="md:col-span-5 space-y-4">
-          <SectionHeading title="Lessons Learned" icon={GraduationCap} color={accentColor} />
-          <div className="p-5 rounded-2xl bg-white/[0.01] border border-white/5 flex flex-col justify-between h-full">
-            <p className="text-xs text-gray-350 leading-relaxed font-sans italic">
-              "{project.lessonsLearned}"
-            </p>
-            <div className="border-t border-white/5 pt-3 mt-4 text-right">
-              <span className="text-[9px] font-mono text-gray-500">REFLECTIONS // {project.period}</span>
+      {/* 10. RESULTS & 11. LESSONS LEARNED */}
+      {(project.results || project.lessonsLearned) && (
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+          {/* Results with metrics */}
+          {project.results && (
+            <div className="md:col-span-7 space-y-4">
+              <SectionHeading title="Project Results" icon={Gauge} color={accentColor} />
+              <div className="grid grid-cols-1 gap-3">
+                {project.results.map((res: string, i: number) => (
+                  <div key={i} className="p-4 rounded-xl bg-white/[0.008] border border-white/5 flex items-start space-x-3">
+                    <div className="w-5 h-5 rounded bg-cyan-950/20 border border-cyan-500/20 flex items-center justify-center shrink-0 mt-0.5">
+                      <Activity className="h-3 w-3 text-cyan-400" />
+                    </div>
+                    <span className="text-xs text-gray-300 font-sans leading-relaxed">
+                      {res}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
+
+          {/* Lessons Learned */}
+          {project.lessonsLearned && (
+            <div className={`${project.results ? "md:col-span-5" : "md:col-span-12"} space-y-4`}>
+              <SectionHeading title="Lessons Learned" icon={GraduationCap} color={accentColor} />
+              <div className="p-5 rounded-2xl bg-white/[0.01] border border-white/5 flex flex-col justify-between h-full">
+                <p className="text-xs text-gray-350 leading-relaxed font-sans italic">
+                  "{project.lessonsLearned}"
+                </p>
+                <div className="border-t border-white/5 pt-3 mt-4 text-right">
+                  <span className="text-[9px] font-mono text-gray-500">REFLECTIONS // {project.period}</span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-      </div>
+      )}
 
       {/* Footer Return navigation */}
       <div className="pt-8 border-t border-white/5 text-center">
