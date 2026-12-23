@@ -4,10 +4,12 @@
   html {scroll-behavior:smooth}
   .portfolio {
     --section-gap:clamp(36px,3.6vw,66px);
-    --rule:#a9ceff38;
-    --acid:#b7d7ff;
+    --rule:#ffffff24;
+    --acid:#91b9ff;
     --gutter:clamp(28px,4.6vw,98px);
-    --ink:#08090c;
+    --ink:#090a0d;
+    --surface:#15171c;
+    color:#f5f5f3;
     --book:Newsreader,Georgia,serif;
     background:var(--ink);
   }
@@ -27,7 +29,7 @@
   .landing-head nav a:hover{color:var(--acid)}
   .hero-scene{
     position:relative;height:100svh;min-height:625px;isolation:isolate;overflow:hidden;
-    background:radial-gradient(ellipse at 51% 65%,#324e71 0%,#152338 31%,transparent 65%),linear-gradient(180deg,#0b1220,#0d1b2f 70%,#10223a);
+    background:radial-gradient(ellipse 36% 64% at 50% 55%,#344867 0%,#192133 40%,transparent 95%),var(--ink);
   }
   .reel{
     position:absolute;inset:30% 0 auto;height:clamp(110px,13vw,290px);
@@ -42,7 +44,7 @@
   .reel-toggle:before{content:"";position:absolute;inset:-7px;border-radius:50%}
   .reel-toggle:hover{background:#fff;color:#111}
   .portrait{
-    width:min(45vw,65svh);position:absolute;bottom:-1px;left:50%;
+    width:min(47vw,67svh);position:absolute;bottom:-1px;left:50%;
     translate:-50% 0;z-index:1;pointer-events:none;transform-origin:50% 100%;
   }
   .portrait:before{content:"";position:absolute;inset:2% 20% 34%;border-radius:50%;pointer-events:auto}
@@ -67,7 +69,7 @@
   @keyframes enter{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
   @keyframes appear{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
 
-  /* The first scroll fills the viewport with blue. The second reveals the four facts. */
+  /* The arch contracts on scroll to reveal the four facts. */
   .aperture{position:relative;height:137svh;min-height:780px}
   .arch-anchor{position:absolute;bottom:0;height:100svh;width:1px;pointer-events:none}
   .arch-scene{
@@ -75,7 +77,7 @@
     display:grid;place-items:center;--arch-w:clamp(300px,27vw,530px);--arch-h:clamp(470px,77svh,850px);
   }
   .arch,.arch-copy{grid-area:1/1;width:var(--arch-w);height:var(--arch-h)}
-  .arch{background:linear-gradient(168deg,#1c364f,#355d8a 55%,#527aaf);border-radius:100vw 100vw 0 0;z-index:-1;transform-origin:center}
+  .arch{background:linear-gradient(168deg,#171a20,#222834 55%,#334661);border-radius:100vw 100vw 0 0;z-index:-1;transform-origin:center}
   .arch-copy{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--arch-w)*.19) calc(var(--arch-w)*.13) 0}
   .arch-copy .kicker{color:#e5f1ff}
   .arch-copy h2,.story li,.studies>h2,.chapters section h2,.studies>h1{font:400 clamp(44px,4.4vw,89px)/.98 var(--book);letter-spacing:-.055em}
@@ -125,7 +127,7 @@
 @media screen and (max-width:1050px){
   .landing-head .head-info span{display:none}
   .hero-copy{width:19vw}
-  .portrait{width:min(47vw,64svh)}
+  .portrait{width:min(48vw,65svh)}
   .hero-title h1{font-size:5vw}
   .facts{padding-inline:5vw}
   .fact svg{width:calc(24vw - var(--arch-w)/2)}
@@ -140,8 +142,8 @@
   .reel{top:23%}
   .reel-toggle{top:calc(23% + 12vw)}
   .portrait{width:min(75vw,52svh);bottom:10%}
-  .portrait:after{content:"";position:absolute;inset:72% 0 -1px;background:linear-gradient(transparent,#10223a)}
-  .hero-scene:after{content:"";position:absolute;z-index:1;inset:67% 0 0;background:linear-gradient(transparent 0%,#10223a 66%)}
+  .portrait:after{content:"";position:absolute;inset:72% 0 -1px;background:linear-gradient(transparent,#090a0d)}
+  .hero-scene:after{content:"";position:absolute;z-index:1;inset:67% 0 0;background:linear-gradient(transparent 0%,#090a0d 66%)}
   .hero-title,.hero-copy{bottom:5%}
   .hero-title h1{font-size:7.5vw}
   .hero-copy{width:31vw}
@@ -209,22 +211,30 @@
   .arch-scene{position:relative}
 }
 
-/* Carry the blue of the portrait and arch through the rest of the page. */
+/* A shared neutral surface keeps the artwork and portrait in focus. */
 @media screen {
-  .portfolio {
-    background-color:#10223a;
-    background-image:
-      radial-gradient(ellipse 70% 46% at 0 50%,#35649666,transparent),
-      radial-gradient(ellipse 65% 42% at 100% 50%,#477ab255,transparent),
-      linear-gradient(#10223a,#162f50 50%,#10223a);
-    background-size:100% 1260px,100% 1520px,100% 1260px;
+  .portfolio .hero-scene::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:url("/assets/grain.svg") repeat;
   }
-  .portfolio + footer{background:#10223a!important;border-color:var(--rule,#a9ceff38)}
-  .portfolio .masthead:not(.landing-head){background:#10223a}
-  .arch{box-shadow:inset 0 0 0 1px #c2dfff40,0 0 80px #7cb6ff20}
+  .portfolio + footer{background:#090a0d!important;border-color:var(--rule,#ffffff24)}
+  .portfolio .masthead:not(.landing-head){background:#090a0d}
+  .arch{box-shadow:inset 0 0 0 1px #c2dfff40,0 0 80px #91b9ff0d}
   .arch-copy p,.arch-copy .kicker{color:white}
   .landing .study{padding:clamp(26px,2.8vw,50px) 0;gap:4vw}
+  @media (min-width:1050px){
+    .landing .study{grid-template-columns:1.12fr 1fr}
+    .landing .study:nth-of-type(even){grid-template-columns:1fr 1.12fr}
+  }
   .landing .study,.chapters section,.story li{border-color:var(--rule)}
+  .chapters #skills .liquid-glass-card{
+    background:none;border:0;border-top:1px solid var(--rule);border-radius:0;
+    box-shadow:none;padding-inline:0;
+  }
+  .portfolio #contact .liquid-glass-contact-item{
+    background:none;border:0;border-top:1px solid var(--rule);border-radius:0;box-shadow:none;
+  }
+  .portfolio #contact .liquid-glass-contact-item:hover{background:#ffffff06}
   .study-art{box-shadow:0 8px 28px #04122540,0 0 0 1px var(--rule)}
   .study-intro{margin:14px 0 24px;max-width:68ch}
   .study-info .eyebrow,.portfolio .kicker,.studies .rule-label{color:var(--acid)}
@@ -232,26 +242,26 @@
   .chapter-label:after{content:"";flex:1;height:1px;background:var(--rule)}
   .chapters section>div>div:first-child{margin-bottom:24px}
   .portfolio .liquid-glass-card,.portfolio .liquid-glass-contact-item{
-    background:linear-gradient(120deg,#91c2ff1f,#6d9cd514),#102744b8;
+    background:linear-gradient(135deg,#ffffff04,transparent 55%),var(--surface);
     border:1px solid var(--rule);border-radius:14px;box-shadow:0 6px 24px #06111f14;
   }
   .portfolio .liquid-glass-card:hover,.portfolio .liquid-glass-contact-item:hover{border-color:#accfff80}
-  .portfolio :is(.text-gray-400,.text-gray-500,.study-intro,.story p,.study-info>p:not(.tagline,.eyebrow),.study-info li){color:#d2e1f4}
+  .portfolio :is(.text-gray-400,.text-gray-500,.study-intro,.story p,.study-info>p:not(.tagline,.eyebrow),.study-info li){color:#c6c8cf}
   .chapters :is(h3,.card-cert a.text-lg){font:400 clamp(23px,1.95vw,34px)/1.07 var(--book);letter-spacing:-.035em}
   .chapters #building h3{font-size:clamp(34px,3vw,54px)}
   .chapters :is(#skills,#journey,#building) svg,.chapters .card-contact svg:not(button svg){color:var(--acid)}
-  .chapters #building .bg-amber-500\/10{background:#badbff19;color:#cbe1ff;border-color:var(--rule)}
+  .chapters #building .bg-amber-500\/10{background:#91b9ff10;color:var(--acid);border-color:var(--rule)}
   .chapters #building .text-cyan-400\/80,.portfolio .chapter-label{color:var(--acid)}
   .chapters #building ul,.chapters .milestone p,.chapters .card-cert p,.chapters .card-contact p{font-size:14px;line-height:1.55}
   .milestone h3 + p{color:var(--acid);font-size:13px}
-  .milestone .event-icon{background:#1f4168;border-color:var(--rule)}
+  .milestone .event-icon{background:var(--surface);border-color:var(--rule)}
   .milestone span.font-mono{font-size:11px}
-  #skills .liquid-glass-card span.font-mono{font-size:12px;background:#142d4e;border-color:var(--rule);color:#dfecff}
-  .portfolio #contact :is(input,textarea){background:#0e213b;border-color:var(--rule);font-size:14px;color:#f5f9ff}
-  .portfolio #contact :is(input,textarea)::placeholder{color:#abc1dc}
+  #skills .liquid-glass-card span.font-mono{font-size:12px;background:#ffffff06;border-color:var(--rule);color:#e5e6eb}
+  .portfolio #contact :is(input,textarea){background:#0e0f13;border-color:var(--rule);font-size:14px;color:#f5f9ff}
+  .portfolio #contact :is(input,textarea)::placeholder{color:#a6a9b4}
   .portfolio #contact :is(input,textarea):focus{border-color:var(--acid)}
-  .portfolio #contact label{font-size:11px;color:#d5e9ff}
-  .portfolio .certificate-actions button,.portfolio .liquid-glass-btn-primary{background:var(--acid);color:#0a1e36}
+  .portfolio #contact label{font-size:11px;color:#dbdde4}
+  .portfolio .certificate-actions button,.portfolio .liquid-glass-btn-primary{background:var(--acid);color:#090a0d}
   .portfolio .certificate-actions :is(button,a),.portfolio .liquid-glass-btn-primary{border-radius:40px;font-size:14px}
   .portfolio .certificate-actions button:hover,.portfolio .liquid-glass-btn-primary:hover{background:#fff}
   .portfolio .certificate-actions{border:0;margin-top:0}
