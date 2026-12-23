@@ -26,14 +26,16 @@ function ProjectReel(){
   useEffect(()=>{
     const rail = reel.current!;
     const slides = Array.from(rail.children) as HTMLElement[];
+    const half = slides.length / 2;
     let raf = 0, last = 0, width = 0, step = 0, inside = true;
+    const canHover = matchMedia("(hover: hover)");
     const play = !reduced && !paused;
     function tick(time:number) {
       raf = 0;
-      if (play && last && !rail.matches(':hover')) progress.current += Math.min(50,time-last)/4700;
+      if (play && last && !(canHover.matches && rail.matches(':hover'))) progress.current += Math.min(50,time-last)/4700;
       last=time;
       slides.forEach((slide,i)=>{
-        const u = (i + progress.current + 4)%8-4;
+        const u = (i + progress.current + half) % slides.length - half;
         const x = step*u*(1+.022*u*u);
         const angle = -u*10;
         const size = 1+.061*u*u;
@@ -83,7 +85,7 @@ export default function Hero(){
     </motion.div>
     <div className="hero-title">
       <p className="kicker">Hi, I’m {bio.name}</p>
-      <h1>Backend &amp;<br/>AI Engineer</h1>
+      <h1>Backend <span>&amp;</span><br/>AI Engineer</h1>
       <a className="work-link" href="#projects"><span><ArrowRight size={18}/></span>Explore My Work</a>
     </div>
     <div className="hero-copy">
