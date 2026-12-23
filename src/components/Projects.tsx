@@ -28,6 +28,7 @@ import {
   ChevronRight,
   Maximize2
 } from "lucide-react";
+import Cover from "./Cover";
 import SEOHead from "./SEOHead";
 import { PROJECTS } from "../data";
 
@@ -89,386 +90,37 @@ export default function Projects({ embedded = false } = {}) {
 function ShowcaseGrid({ embedded }: {embedded:boolean}) {
   const Subheading = embedded ? "h3" : "h2";
   const Heading = embedded ? "h2" : "h1";
-  // Split projects based on layout hierarchy
-  const eveProj = PROJECTS.find(p => p.id === "eve");
-  const fridayProj = PROJECTS.find(p => p.id === "friday");
-  const slayersProj = PROJECTS.find(p => p.id === "slayers");
-  const nasaProj = PROJECTS.find(p => p.id === "nasa-space-apps");
-
-  return (
-    <section id="projects" className="py-12 border-t border-white/5 text-left relative z-10">
-      {!embedded && <SEOHead
-        title="Products & Systems | Devottam Kumar — AI & Backend Systems Engineer"
-        description="Explore production-grade SaaS engines, AI study planners, and telemetry systems engineered by Devottam Kumar (IIT Patna)."
-        canonicalPath="/projects"
-      />}
-      <div className="max-w-4xl mx-auto space-y-12">
-        
-        {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="space-y-2"
-        >
-          <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">
-            / Selected Works
-          </span>
-          <Heading className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
-            Products & Systems
-          </Heading>
-          <p className="text-sm text-gray-400 max-w-2xl leading-relaxed">
-            A portfolio of production-grade SaaS engines, cognitive AI tools, and technical architectures built with clean code and high performance.
-          </p>
-        </motion.div>
-
-        <div className="space-y-8">
-          {/* SECTION 1: Featured Product (EVE) */}
-          {eveProj && (
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-3"
-            >
-              <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest font-bold block">
-                Featured Product
-              </span>
-              <div className="relative rounded-[24px] overflow-visible group transition-all duration-300">
-                {/* Layer 1: Multi-layered background glow */}
-                <div className="absolute -top-12 -right-12 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none -z-10 group-hover:bg-cyan-500/15 transition-all duration-300" />
-                <div className="absolute -bottom-16 -left-16 w-80 h-80 bg-violet-600/5 rounded-full blur-[85px] pointer-events-none -z-10 group-hover:bg-violet-600/10 transition-all duration-300" />
-
-                {/* Layer 2: Glass container with subtle animated gradient border and premium shadow */}
-                <div className="liquid-glass-card card-ai rounded-[24px] p-6 sm:p-8 md:p-10 relative overflow-hidden">
-                  {/* Subtle inner card border highlight */}
-                  <div className="absolute inset-0 border border-white/5 rounded-[24px] pointer-events-none" />
-
-                  {/* Layer 3: Content layer (high readability) */}
-                  <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 relative z-10">
-                    <div className="space-y-4 flex-1">
-                      <div className="flex items-center space-x-3">
-                        <span className="px-2.5 py-1 rounded-full bg-cyan-950/40 text-cyan-400 border border-cyan-500/20 text-[10px] font-mono font-bold tracking-wider">
-                          {eveProj.category}
-                        </span>
-                        {eveProj.status && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[9px] font-mono font-bold tracking-tight bg-emerald-500/10 text-emerald-450 border border-emerald-500/20">
-                            {eveProj.status}
-                          </span>
-                        )}
-                      </div>
-
-                      <div>
-                        <Subheading className="text-3xl font-bold text-white tracking-tight">
-                          {eveProj.title}
-                        </Subheading>
-                        <p className="text-cyan-300/90 font-mono text-xs mt-1 font-medium tracking-wide">
-                          {eveProj.tagline}
-                        </p>
-                      </div>
-
-                      <p className="text-sm text-gray-300 leading-relaxed font-sans max-w-2xl">
-                        {eveProj.description}
-                      </p>
-
-                      {/* Key Capabilities */}
-                      <div className="space-y-2 pt-2">
-                        <span className="text-[10px] font-mono text-cyan-400/80 uppercase font-bold tracking-wider block">
-                          Key Capabilities
-                        </span>
-                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5">
-                          {eveProj.keyCapabilities?.slice(0, 4).map((cap, i) => (
-                            <li key={i} className="flex items-start space-x-2 text-xs text-gray-300">
-                              <Check className="h-3.5 w-3.5 text-cyan-450 shrink-0 mt-0.5" />
-                              <span className="font-sans leading-tight">{cap}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {/* Tech Stack tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {eveProj.techStack.map(tech => (
-                          <span key={tech} className="px-2.5 py-0.5 bg-white/[0.03] border border-white/5 rounded text-[9px] text-gray-400 font-mono">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Actions */}
-                    <div className="flex sm:flex-row md:flex-col gap-3 md:self-stretch md:justify-center shrink-0">
-                      <Link
-                        to={`/projects/${eveProj.id}`}
-                        className="inline-flex items-center justify-center space-x-1.5 px-5 py-2.5 rounded-xl bg-violet-950/20 text-white hover:text-violet-200 border border-violet-500/30 hover:border-violet-500/60 shadow-[0_0_15px_-3px_rgba(139,92,246,0.3)] hover:shadow-[0_0_20px_-1px_rgba(139,92,246,0.5)] text-xs font-bold transition-all duration-300 cursor-pointer"
-                      >
-                        <span>View Case Study</span>
-                        <ArrowUpRight className="h-4 w-4 text-violet-400" />
-                      </Link>
-                      {eveProj.liveLink && (
-                        <a
-                          href={eveProj.liveLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center justify-center space-x-1.5 px-5 py-2.5 rounded-xl liquid-glass-btn text-gray-300 hover:text-white text-xs font-bold transition-all cursor-pointer"
-                        >
-                          <span>Visit Product</span>
-                          <ArrowUpRight className="h-4 w-4 text-gray-400" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          )}
-
-          {/* LOWER GRID LAYOUT */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* SECTION 2: Products (FRIDAY) */}
-            {fridayProj && (
-              <motion.div 
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-3 flex flex-col"
-              >
-                <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest font-bold block">
-                  Products
-                </span>
-                <div className="flex-1 rounded-[24px] liquid-glass-card card-saas p-6 flex flex-col justify-between group">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/10 text-[9px] text-gray-400 font-mono">
-                        {fridayProj.category}
-                      </span>
-                      {fridayProj.status && (
-                        <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-tight bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                          {fridayProj.status}
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      <Subheading className="text-xl font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors">
-                        {fridayProj.title}
-                      </Subheading>
-                      <p className="text-xs text-gray-400 font-mono mt-0.5">
-                        {fridayProj.tagline}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-gray-400 leading-relaxed font-sans">
-                      {fridayProj.description}
-                      <Link className="block mt-3 text-cyan-300 underline" to="/projects/friday">Explore FRIDAY</Link>
-                    </p>
-
-                    <div className="space-y-1.5">
-                      <span className="text-[9px] font-mono text-gray-500 uppercase font-bold tracking-wider block">
-                        Capabilities
-                      </span>
-                      <ul className="space-y-1">
-                        {fridayProj.keyCapabilities?.slice(0, 3).map((cap, i) => (
-                          <li key={i} className="flex items-start space-x-1.5 text-xs text-gray-400">
-                            <Check className="h-3 w-3 text-cyan-500 shrink-0 mt-0.5" />
-                            <span className="font-sans leading-tight text-[11.5px]">{cap.split(" tracking")[0]}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 flex items-center justify-between border-t border-white/5 mt-4">
-                    <div className="flex flex-wrap gap-1">
-                      {fridayProj.techStack.map(tech => (
-                        <span key={tech} className="px-1.5 py-0.5 bg-white/[0.02] text-[8px] text-gray-450 font-mono border border-white/5 rounded">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {/* SECTION 2b: Products (SLAYERS) */}
-            {slayersProj && (
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: 0.075, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-3 flex flex-col"
-              >
-                <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest font-bold block">
-                  Products
-                </span>
-                <div className="flex-1 rounded-[24px] liquid-glass-card card-data p-6 flex flex-col justify-between group">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded bg-white/[0.03] border border-white/10 text-[9px] text-gray-400 font-mono">
-                        {slayersProj.category}
-                      </span>
-                      {slayersProj.status && (
-                        <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-tight bg-emerald-500/10 text-emerald-450 border border-emerald-500/20">
-                          {slayersProj.status}
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      <Subheading className="text-xl font-bold text-white tracking-tight group-hover:text-indigo-400 transition-colors">
-                        {slayersProj.title}
-                      </Subheading>
-                      <p className="text-xs text-gray-400 font-mono mt-0.5">
-                        {slayersProj.tagline}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-gray-400 leading-relaxed font-sans">
-                      {slayersProj.description}
-                    </p>
-
-                    <div className="space-y-1.5">
-                      <span className="text-[9px] font-mono text-gray-500 uppercase font-bold tracking-wider block">
-                        Capabilities
-                      </span>
-                      <ul className="space-y-1">
-                        {slayersProj.keyCapabilities?.slice(0, 3).map((cap, i) => (
-                          <li key={i} className="flex items-start space-x-1.5 text-xs text-gray-400">
-                            <Check className="h-3 w-3 text-indigo-400 shrink-0 mt-0.5" />
-                            <span className="font-sans leading-tight text-[11.5px]">{cap}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 flex items-center justify-between border-t border-white/5 mt-4">
-                    <div className="flex flex-wrap gap-1">
-                      {slayersProj.techStack.map(tech => (
-                        <span key={tech} className="px-1.5 py-0.5 bg-white/[0.02] text-[8px] text-gray-450 font-mono border border-white/5 rounded">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center space-x-2 shrink-0">
-                      {slayersProj.githubLink && (
-                        <a
-                          href={slayersProj.githubLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          title="View Repository"
-                          className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-white/[0.03] hover:bg-white/10 text-gray-400 hover:text-white transition-all cursor-pointer border border-white/10"
-                        >
-                          <Github className="h-3.5 w-3.5" />
-                        </a>
-                      )}
-                      {slayersProj.liveLink && (
-                        <a
-                          href={slayersProj.liveLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center justify-center space-x-1 px-3 py-1.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 text-[11px] font-bold transition-all cursor-pointer border border-indigo-500/20"
-                        >
-                          <span>Live Demo</span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-
-            {/* SECTION 3: Achievements & Challenges (NASA Space Apps) */}
-            {nasaProj && (
-              <motion.div 
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-3 flex flex-col md:col-span-2"
-              >
-                <span className="text-[10px] font-mono text-gray-500 uppercase tracking-widest font-bold block">
-                  Achievements & Challenges
-                </span>
-                <div className="flex-1 rounded-[24px] liquid-glass-card card-backend p-6 flex flex-col justify-between group">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-1.5">
-                        <Trophy className="h-3.5 w-3.5 text-violet-400" />
-                        <span className="px-2 py-0.5 rounded bg-violet-950/20 border border-violet-500/20 text-[9px] text-violet-300 font-mono font-bold uppercase tracking-wider">
-                          COMPETITION
-                        </span>
-                      </div>
-                      <span className="px-2 py-0.5 rounded text-[9px] font-mono font-bold tracking-tight bg-emerald-500/10 text-emerald-450 border border-emerald-500/20">
-                        {nasaProj.status}
-                      </span>
-                    </div>
-
-                    <div>
-                      <Subheading className="text-xl font-bold text-white tracking-tight group-hover:text-violet-400 transition-colors">
-                        {nasaProj.title}
-                      </Subheading>
-                      <p className="text-xs text-violet-300/80 font-mono mt-0.5">
-                        {nasaProj.tagline}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-gray-400 leading-relaxed font-sans">
-                      {nasaProj.description}
-                      <Link className="block mt-3 text-violet-300 underline" to="/projects/nasa-space-apps">Read the case study</Link>
-                    </p>
-
-                    <div className="space-y-1.5">
-                      <span className="text-[9px] font-mono text-violet-400/80 uppercase font-bold tracking-wider block">
-                        Focus Areas
-                      </span>
-                      <ul className="space-y-1">
-                        {nasaProj.keyCapabilities?.slice(0, 3).map((cap, i) => (
-                          <li key={i} className="flex items-start space-x-1.5 text-xs text-gray-400">
-                            <Sparkles className="h-3 w-3 text-violet-500 shrink-0 mt-0.5" />
-                            <span className="font-sans leading-tight text-[11.5px]">{cap}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-
-                  <div className="pt-6 flex items-center justify-between border-t border-violet-500/10 mt-4">
-                    <div className="flex flex-wrap gap-1">
-                      {nasaProj.techStack.map(tech => (
-                        <span key={tech} className="px-1.5 py-0.5 bg-violet-950/20 text-[8px] text-violet-300 font-mono border border-violet-500/10 rounded">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex items-center space-x-2 shrink-0">
-                      <Link
-                        to="/certificates/nasa-space-apps"
-                        className="inline-flex items-center justify-center space-x-1 px-3 py-1.5 rounded-lg bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 text-[11px] font-bold transition-all cursor-pointer border border-violet-500/20"
-                      >
-                        <span>View Certificate</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </div>
+  return <section className="studies" id="projects">
+    {!embedded && <SEOHead title="Products & Systems | Devottam Kumar — AI & Backend Systems Engineer"
+      description="Explore production-grade SaaS engines, AI study planners, and telemetry systems engineered by Devottam Kumar (IIT Patna)." canonicalPath="/projects"/>}
+    <p className="rule-label eyebrow">Selected works</p>
+    <Heading>Products &amp; Systems</Heading>
+    <p className="study-intro">A portfolio of production-grade SaaS engines, cognitive AI tools, and technical architectures built with clean code and high performance.</p>
+    {PROJECTS.map((project,i)=><motion.article key={project.id} className="study"
+      initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.62}}>
+      <Link to={'/projects/'+project.id} className="study-art" aria-label={project.id==='eve'?undefined:'View '+project.title+' case study'}>
+        <Cover id={project.id}/>
+      </Link>
+      <div className="study-info">
+        <span className="study-number">0{i+1}.</span>
+        <p className="eyebrow">{i===0 ? 'Featured product · ' : i===3 ? 'Competition · ':''}{project.category} · {project.status}</p>
+        <Subheading><Link to={'/projects/'+project.id}>{project.title}</Link></Subheading>
+        <p className="tagline">{project.tagline}</p>
+        <p>{project.description}</p>
+        <details><summary>Key capabilities &amp; technology</summary>
+          <ul>{project.keyCapabilities?.map(cap=><li key={cap}>{cap}</li>)}</ul>
+          <p>{project.techStack.join(" · ")}</p>
+        </details>
+        <div className="study-actions">
+          <Link to={'/projects/'+project.id}>Case study <ArrowUpRight/></Link>
+          {project.githubLink && <a href={project.githubLink} target="_blank" rel="noreferrer">GitHub <ArrowUpRight/></a>}
+          {project.liveLink && <a href={project.liveLink} target="_blank" rel="noreferrer">Live site <ArrowUpRight/></a>}
+          {project.id==='nasa-space-apps' && <Link to="/certificates/nasa-space-apps">View certificate <ArrowUpRight/></Link>}
         </div>
       </div>
-    </section>
-  );
+    </motion.article>)}
+  </section>
 }
-
 
 // --------------------------------------------------
 // SECTION: PARALLAX SCREENSHOT AND MEDIA SHOWCASE
@@ -815,7 +467,7 @@ function CaseStudyView({ project }: { project: any }) {
       {/* Back button */}
       <div>
         <Link
-          to="/"
+          to="/projects"
           className="inline-flex items-center space-x-2 text-xs text-gray-400 hover:text-white transition-colors cursor-pointer border border-white/5 bg-white/[0.02] px-3.5 py-1.5 rounded-lg font-bold"
         >
           <ArrowLeft className="h-3.5 w-3.5" />

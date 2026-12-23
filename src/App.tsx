@@ -3,20 +3,15 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-ro
 import { motion, AnimatePresence } from "motion/react";
 
 // Sub-components
-import Background from "./components/Background";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import CurrentlyBuilding from "./components/CurrentlyBuilding";
-import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Certificates from "./components/Certificates";
 const Resume = lazy(() => import("./components/Resume"));
-import Timeline from "./components/Timeline";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 const AdminDashboard = lazy(() => import("./components/admin/AdminDashboard"));
 
-import About from "./components/About";
 import SEOHead from "./components/SEOHead";
 
 export type TabId = "home" | "projects" | "certificates" | "resume" | "contact" | "admin";
@@ -27,7 +22,7 @@ function AppContent() {
 
   // Scroll to head on route changes
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [location.pathname]);
 
   // Sync active tab for Header highlight based on pathname
@@ -42,26 +37,11 @@ function AppContent() {
     return "home";
   };
 
-  const handleTabChange = (tab: TabId) => {
-    if (tab === "home") {
-      navigate("/");
-    } else {
-      navigate(`/${tab}`);
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-transparent text-[#e5e7eb] font-sans relative selection:bg-cyan-500/20 selection:text-cyan-200 overflow-x-hidden flex flex-col justify-between print:bg-white print:text-black">
+    <div className="min-h-screen bg-transparent text-[#e5e7eb] font-sans relative selection:bg-cyan-500/20 selection:text-cyan-200 overflow-x-clip flex flex-col justify-between print:bg-white print:text-black">
       
-      {/* Dynamic Cosmic Deep-Space Visual System */}
-      <Background />
-
-      <div>
-        {/* Core Header Navigation */}
-        <Header 
-          currentTab={getActiveTab()} 
-          onTabChange={handleTabChange} 
-        />
+      <div className={location.pathname === "/" ? "portfolio landing" : "portfolio internal"}>
+        <Header currentTab={getActiveTab()} />
 
         {/* Navigation Stage Content Container */}
         <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 print:p-0 print:max-w-none">
@@ -77,20 +57,13 @@ function AppContent() {
               <Suspense fallback={<p role="status" className="p-12">Loading…</p>}>
               <Routes>
                 <Route path="/" element={
-                  <div className="space-y-6">
+                  <div className="home-sections">
                     <SEOHead
                       title="Devottam Kumar | AI &amp; Backend Systems Engineer"
                       description="Devottam Kumar — AI &amp; Backend Systems Engineer and Computer Science &amp; Data Analytics student at IIT Patna. Creator of EVE (Multi-Tenant Inventory Intelligence) and FRIDAY (Adaptive Study Planner). View portfolio."
                       canonicalPath="/"
                     />
-                    <Hero onTabChange={(tab: "projects" | "resume") => handleTabChange(tab)} />
-                    <About />
-                    <Projects embedded />
-                    <CurrentlyBuilding />
-                    <Timeline />
-                    <Skills />
-                    <Certificates embedded />
-                    <Contact embedded />
+                    <Hero />
                   </div>
                 } />
 

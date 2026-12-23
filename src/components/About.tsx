@@ -37,6 +37,7 @@ export default function About() {
               <span>My Journey</span>
             </div>
             <p className="text-gray-300 text-sm leading-relaxed whitespace-pre-wrap font-sans">
+              {BIO_SUMMARY.subtitle}{"\n\n"}
               {BIO_SUMMARY.aboutText}
             </p>
           </motion.div>
