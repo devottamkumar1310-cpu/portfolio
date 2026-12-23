@@ -42,11 +42,11 @@
   .reel-toggle:before{content:"";position:absolute;inset:-7px;border-radius:50%}
   .reel-toggle:hover{background:#fff;color:#111}
   .portrait{
-    width:min(50vw,86svh);position:absolute;bottom:-1px;left:50%;
+    width:min(45vw,65svh);position:absolute;bottom:-1px;left:50%;
     translate:-50% 0;z-index:1;pointer-events:none;transform-origin:50% 100%;
   }
   .portrait:before{content:"";position:absolute;inset:2% 20% 34%;border-radius:50%;pointer-events:auto}
-  .portrait img{display:block;width:100%;animation:enter 1.15s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 8px 26px #0008)}
+  .portrait img{display:block;height:auto;mask-image:linear-gradient(#000 76%,#000c 94%,#0009);width:100%;animation:enter 1.15s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 8px 26px #0008)}
   .hero-title,.hero-copy{position:absolute;bottom:6.7%;z-index:2;animation:enter .9s .12s cubic-bezier(.2,.8,.25,1) both}
   .hero-title{left:var(--gutter)}
   .kicker,.studies .eyebrow{font:500 clamp(10px,.81vw,15px)/1.45 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.16em;color:#b2c8e6}
@@ -125,7 +125,7 @@
 @media screen and (max-width:1050px){
   .landing-head .head-info span{display:none}
   .hero-copy{width:19vw}
-  .portrait{width:min(49vw,77svh)}
+  .portrait{width:min(47vw,64svh)}
   .hero-title h1{font-size:5vw}
   .facts{padding-inline:5vw}
   .fact svg{width:calc(24vw - var(--arch-w)/2)}
@@ -139,9 +139,9 @@
   .hero-scene{min-height:680px}
   .reel{top:23%}
   .reel-toggle{top:calc(23% + 12vw)}
-  .portrait{width:min(91vw,73svh);bottom:10%}
-  .portrait:after{content:"";position:absolute;inset:50% 0 -1px;background:linear-gradient(transparent,var(--ink))}
-  .hero-scene:after{content:"";position:absolute;z-index:1;inset:67% 0 0;background:linear-gradient(transparent 0%,var(--ink) 66%)}
+  .portrait{width:min(75vw,52svh);bottom:10%}
+  .portrait:after{content:"";position:absolute;inset:72% 0 -1px;background:linear-gradient(transparent,#10223a)}
+  .hero-scene:after{content:"";position:absolute;z-index:1;inset:67% 0 0;background:linear-gradient(transparent 0%,#10223a 66%)}
   .hero-title,.hero-copy{bottom:5%}
   .hero-title h1{font-size:7.5vw}
   .hero-copy{width:31vw}
@@ -161,7 +161,7 @@
 @media screen and (max-width:600px){
   .portfolio{--gutter:20px}
   .hero-scene{min-height:650px;height:100svh}
-  .portrait{width:min(112vw,59svh);bottom:22%}
+  .portrait{width:min(98vw,44svh);bottom:19%}
   .hero-title{bottom:6%;max-width:58vw}
   .hero-title h1{font-size:clamp(36px,9.6vw,58px);margin:.5em 0 .6em}
   .hero-title .kicker{font-size:9px;letter-spacing:.09em}

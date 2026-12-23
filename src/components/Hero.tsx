@@ -5,8 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { BIO_SUMMARY as bio } from '../data';
 import Cover from './Cover';
 
-// Change the transparent cutout here once Dev supplies his portrait.
-const portrait = '/assets/orbit.webp';
+const portrait = '/assets/devottam.webp';
 const frames = [
   ['building','/projects/friday','Inside FRIDAY'],
   ['slayers','/projects/slayers','SLAYERS'],
@@ -81,7 +80,7 @@ export default function Hero(){
   return <section className="hero-scene" ref={hero} aria-label="Introduction">
     <ProjectReel/>
     <motion.div className="portrait" style={reduced?{}:{y,scale}}>
-      <img src={portrait} alt="" fetchPriority="high"/>
+      <img src={portrait} alt={bio.name} width="1100" height="1429" fetchPriority="high"/>
     </motion.div>
     <div className="hero-title">
       <p className="kicker">Hi, I’m {bio.name}</p>
