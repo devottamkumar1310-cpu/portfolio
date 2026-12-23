@@ -13,9 +13,7 @@ export default function Header({currentTab}:{currentTab:string}) {
     if(e.key==='Escape'){setOpen(false); trigger.current?.focus()}
   }}>
     <Link to="/" className="wordmark" aria-label={bio.name+' — Home'}>
-      <svg width="29" height="29" viewBox="0 0 40 40" aria-hidden="true">
-        {Array.from({length:6},(_,i)=><path key={i} d="M20 0Q22 17 26 20Q22 23 20 40Q18 23 14 20Q18 17 20 0" fill="currentColor" transform={`rotate(${30*i} 20 20)`}/>)}
-      </svg>{bio.name}.
+      {bio.name}.
     </Link>
     <div className="head-info">
       <Link to="/contact"><i/>Open to projects</Link>

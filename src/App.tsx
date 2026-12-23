@@ -11,7 +11,7 @@ import About from "./components/About";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Certificates from "./components/Certificates";
-const Resume = lazy(() => import("./components/Resume"));
+import Resume from "./components/Resume";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 const AdminDashboard = lazy(() => import("./components/admin/AdminDashboard"));
@@ -29,6 +29,10 @@ function AppContent() {
     const view = new URLSearchParams(location.search).get("view");
     const target = location.hash.slice(1) || view;
     if (location.pathname === "/" && target) {
+      if (target === "resume") {
+        navigate("/resume", { replace: true });
+        return;
+      }
       const timer = window.setTimeout(() => {
         const section = document.getElementById(target);
         if (section) section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
@@ -62,7 +66,7 @@ function AppContent() {
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
-              initial={{ opacity: 0, y: 12 }}
+              initial={location.pathname === "/resume" ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}

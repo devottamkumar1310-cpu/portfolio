@@ -20,7 +20,6 @@
     height:auto;border:none;align-items:flex-start;
   }
   .masthead .wordmark{font:500 clamp(24px,2.25vw,44px)/1 var(--book);letter-spacing:-.065em}
-  .wordmark svg{width:1em;height:1em;margin-top:-.15em}
   .landing-head .head-info{position:absolute;left:50%;translate:-50%;top:calc(clamp(24px,3.6vh,46px) + 3px);color:#e2e3eb;font-size:clamp(12px,.95vw,18px)}
   .head-info i{background:#f5fbff;box-shadow:0 0 0 4px #cddfff12}
   .head-info span{border-left:1px solid #ffffff38;padding-left:22px}

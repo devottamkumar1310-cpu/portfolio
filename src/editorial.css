@@ -8,7 +8,6 @@ body{background:#090909;color:#f7f7f7}
 .masthead,.toolbar,.catalogue,.caption{justify-content:space-between}
 .masthead{position:relative;z-index:12;padding:0 var(--edge);height:78px;border-bottom:1px solid var(--line);gap:3vw}
 .wordmark{font-size:clamp(19px,1.57vw,30px);letter-spacing:-.063em;font-weight:650;white-space:nowrap;gap:10px}
-.wordmark svg{color:var(--acid)}
 .head-info{gap:22px;margin-right:auto;font-size:12px;color:#bdbdbd}
 .head-info a,.head-info span{gap:7px}
 .head-info i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 0 4px #ccfa7311}

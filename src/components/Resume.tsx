@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+
 import { 
   Mail, 
   Github, 
@@ -8,7 +8,8 @@ import {
   Copy, 
   Check, 
   MapPin, 
-  Printer, 
+  Printer,
+  Download,
   BookOpen, 
   ArrowUpRight, 
   Sparkles, 
@@ -29,8 +30,13 @@ export default function Resume() {
   const website = "devottamkumar.in";
 
   // Copy Email Helper
-  const copyToClipboard = () => {
-    navigator.clipboard.writeText(emailAddress);
+  const copyToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+    } catch {
+      window.prompt("Copy email address", emailAddress);
+      return;
+    }
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -78,12 +84,8 @@ export default function Resume() {
       <div className="max-w-3xl mx-auto space-y-10">
         
         {/* Page header (hidden during printing) */}
-        <motion.div 
-          initial={{ opacity: 0, y: 15, filter: "blur(4px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-white/5 pb-6 print:hidden"
+        <div
+          className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 border-b border-white/5 pb-6 print:hidden"
         >
           <div className="space-y-1">
             <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Profile</span>
@@ -91,7 +93,11 @@ export default function Resume() {
             <p className="text-xs text-gray-400">A polished brief of engineering expertise, current builds, and experience.</p>
           </div>
           
-          <div className="flex gap-2.5 shrink-0">
+          <div className="flex flex-wrap gap-2.5">
+            <a href="/Devottam-Kumar-Resume.pdf" download
+              className="px-3.5 py-2 bg-white hover:bg-gray-100 text-black rounded-lg text-xs font-bold flex items-center gap-1.5">
+              <Download className="h-3.5 w-3.5" /> Download PDF
+            </a>
             <button
               onClick={copyToClipboard}
               className="px-3.5 py-1.5 bg-white/5 hover:bg-white/10 text-white rounded-lg border border-white/10 text-xs font-semibold flex items-center space-x-1.5 transition-all cursor-pointer"
@@ -111,20 +117,16 @@ export default function Resume() {
 
             <button
               onClick={() => window.print()}
-              className="px-3.5 py-1.5 bg-white hover:bg-gray-100 text-black rounded-lg text-xs font-bold flex items-center space-x-1.5 transition-all cursor-pointer shadow-md"
+              className="px-3.5 py-1.5 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg text-xs font-semibold flex items-center space-x-1.5 transition-all cursor-pointer shadow-md"
             >
               <Printer className="h-3.5 w-3.5" />
-              <span>Print / PDF</span>
+              <span>Print</span>
             </button>
           </div>
-        </motion.div>
+        </div>
 
         {/* EXECUTIVE CANVAS (Screen/Print Optimizations) */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20, filter: "blur(4px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true, margin: "-50px" }}
-          transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        <div
           className="space-y-10 print:bg-white print:text-black print:p-0 print:shadow-none print:block"
         >
           
@@ -150,10 +152,10 @@ export default function Resume() {
 
               {/* Action buttons on screen, clean contacts list for screen & print */}
               <div className="flex flex-wrap items-center gap-3 pt-1.5 print:hidden">
-                <a href="/Devottam-Kumar-Resume.pdf" download
+                <a href="/Devottam-Kumar-Resume.pdf" target="_blank" rel="noopener noreferrer"
                   className="px-4 py-2 bg-white text-black hover:bg-gray-100 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-sm"
                 >
-                  Download PDF
+                  Open PDF
                 </a>
                 <Link
                   to="/contact"
@@ -481,7 +483,7 @@ export default function Resume() {
             </div>
           </div>
 
-        </motion.div>
+        </div>
 
       </div>
     </section>
