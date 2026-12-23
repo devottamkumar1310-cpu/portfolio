@@ -4,6 +4,7 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 import './editorial.css';
+import './components/cinema.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

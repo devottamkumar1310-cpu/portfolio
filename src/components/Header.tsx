@@ -15,7 +15,7 @@ export default function Header({currentTab}:{currentTab:string}) {
     <Link to="/" className="wordmark" aria-label={bio.name+' — Home'}>
       <svg width="29" height="29" viewBox="0 0 40 40" aria-hidden="true">
         {Array.from({length:6},(_,i)=><path key={i} d="M20 0Q22 17 26 20Q22 23 20 40Q18 23 14 20Q18 17 20 0" fill="currentColor" transform={`rotate(${30*i} 20 20)`}/>)}
-      </svg>{bio.name}
+      </svg>{bio.name}.
     </Link>
     <div className="head-info">
       <Link to="/contact"><i/>Open to projects</Link>
@@ -26,11 +26,11 @@ export default function Header({currentTab}:{currentTab:string}) {
     </button>
     <nav id="navigation" data-open={open} aria-label="Main" onClick={()=>setOpen(false)}>
       {!home && <Link to="/">Home</Link>}
-      {home && <Link to="/?view=about">About</Link>}
-      <Link to="/projects" aria-current={currentTab==='projects'?'page':undefined}>Projects</Link>
+      {home && <a href="#about">About</a>}
+      {home ? <a href="#projects">Work</a> : <Link to="/projects" aria-current={currentTab==='projects'?'page':undefined}>Projects</Link>}
       <Link to="/certificates" aria-current={currentTab==='certificates'?'page':undefined}>Certificates</Link>
       <Link to="/resume" aria-current={currentTab==='resume'?'page':undefined}>Resume</Link>
-      <Link to="/contact" aria-current={currentTab==='contact'?'page':undefined}>Contact <ArrowUpRight size={15} className="ml-2"/></Link>
+      {home ? <a href="#contact">Contact</a> : <Link to="/contact" aria-current={currentTab==='contact'?'page':undefined}>Contact <ArrowUpRight size={15} className="ml-2"/></Link>}
     </nav>
   </header>
 }

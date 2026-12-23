@@ -97,9 +97,11 @@ function ShowcaseGrid({ embedded }: {embedded:boolean}) {
     <Heading>Products &amp; Systems</Heading>
     <p className="study-intro">A portfolio of production-grade SaaS engines, cognitive AI tools, and technical architectures built with clean code and high performance.</p>
     {PROJECTS.map((project,i)=><motion.article key={project.id} className="study"
-      initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.62}}>
+      initial={{opacity:0,y:36}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.62}}>
       <Link to={'/projects/'+project.id} className="study-art" aria-label={project.id==='eve'?undefined:'View '+project.title+' case study'}>
-        <Cover id={project.id}/>
+        <motion.div className="study-reveal" initial={{scale:1.12}} whileInView={{scale:1}} viewport={{once:true,amount:.12}} transition={{duration:1.1,ease:[.19,1,.22,1]}}>
+          <Cover id={project.id}/>
+        </motion.div>
       </Link>
       <div className="study-info">
         <span className="study-number">0{i+1}.</span>

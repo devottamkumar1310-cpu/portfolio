@@ -4,6 +4,10 @@ import { motion, AnimatePresence } from "motion/react";
 
 // Sub-components
 import Header from "./components/Header";
+import CurrentlyBuilding from "./components/CurrentlyBuilding";
+import Timeline from "./components/Timeline";
+import Skills from "./components/Skills";
+import About from "./components/About";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
 import Certificates from "./components/Certificates";
@@ -22,8 +26,18 @@ function AppContent() {
 
   // Scroll to head on route changes
   useEffect(() => {
+    const view = new URLSearchParams(location.search).get("view");
+    const target = location.hash.slice(1) || view;
+    if (location.pathname === "/" && target) {
+      const timer = window.setTimeout(() => {
+        const section = document.getElementById(target);
+        if (section) section.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+        else if (["eve","friday","slayers","nasa-space-apps"].includes(target)) navigate("/projects/"+target,{replace:true});
+      }, 300);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [location.pathname]);
+  }, [location.pathname,location.search,location.hash,navigate]);
 
   // Sync active tab for Header highlight based on pathname
   const getActiveTab = (): TabId => {
@@ -64,6 +78,15 @@ function AppContent() {
                       canonicalPath="/"
                     />
                     <Hero />
+                    <About />
+                    <Projects embedded />
+                    <div className="chapters">
+                      <CurrentlyBuilding />
+                      <Timeline />
+                      <Skills />
+                      <Certificates embedded />
+                      <Contact embedded />
+                    </div>
                   </div>
                 } />
 
