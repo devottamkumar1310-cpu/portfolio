@@ -11,8 +11,8 @@ import { GoogleGenAI } from '@google/genai';
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_HISTORY_ITEMS = 10;
 
-const ipCache = new Map<string, number>();
-const RATE_LIMIT_COOLDOWN = 5 * 1000; // 5 seconds between chat turns per IP
+import { guard } from '../backend/guard.js';
+const allow = guard(5);
 
 let ai: GoogleGenAI | null = null;
 function getGeminiClient(): GoogleGenAI {
@@ -80,10 +80,7 @@ function offlineReply(message: string): string {
 }
 
 export default async function handler(req: any, res: any) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
+  if (!allow(req,res)) return;
   const { message, history } = req.body || {};
 
   if (!message || typeof message !== 'string' || !message.trim()) {
@@ -94,16 +91,8 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: `Message exceeds maximum length of ${MAX_MESSAGE_LENGTH} characters.` });
   }
 
-  // Basic per-IP rate limiting to bound API cost from abuse
-  const ip = (req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').toString();
-  const now = Date.now();
-  const lastTime = ipCache.get(ip);
-  if (lastTime && now - lastTime < RATE_LIMIT_COOLDOWN) {
-    return res.status(429).json({ error: 'Too many requests. Please slow down.' });
-  }
-  ipCache.set(ip, now);
-
-  if (!process.env.GEMINI_API_KEY) {
+  // Paid requests require explicit opt-in.
+  if (!process.env.GEMINI_API_KEY || process.env.ENABLE_AI_CHAT !== 'true') {
     return res.status(200).json({ text: offlineReply(message) });
   }
 
@@ -132,14 +121,14 @@ export default async function handler(req: any, res: any) {
       contents,
       config: {
         systemInstruction: SYSTEM_INSTRUCTION,
+        maxOutputTokens: 512,
         temperature: 0.8,
         topP: 0.9,
       },
     });
 
     return res.status(200).json({ text: response.text });
-  } catch (error: any) {
-    console.error('Gemini API error in api/chat.ts:', error);
+  } catch {
     return res.status(500).json({ error: 'Failed to communicate with agentic core' });
   }
 }

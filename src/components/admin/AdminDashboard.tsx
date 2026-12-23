@@ -8,6 +8,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!supabase) return;
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       setLoading(false);
@@ -24,8 +25,8 @@ export default function AdminDashboard() {
     await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        // Automatically redirect back to the admin hash route
-        redirectTo: `${window.location.origin}/#admin`
+        // Automatically redirect back to the admin route
+        redirectTo: `${window.location.origin}/admin`
       }
     });
   };
@@ -34,6 +35,7 @@ export default function AdminDashboard() {
     await supabase.auth.signOut();
   };
 
+  if (!supabase) return <h1 className="text-center py-20">Administration is unavailable</h1>;
   if (loading) {
     return <div className="text-white text-center py-20">Loading Authentication...</div>;
   }
@@ -55,9 +57,10 @@ export default function AdminDashboard() {
     );
   }
 
-  // Very basic authorization check to ensure they are the owner
-  // Real world: check if user.email matches the exact owner email
-  // e.g. if (user.email !== 'your-email@gmail.com') return <p>Unauthorized</p>;
+  if (user.app_metadata?.portfolio_admin !== true) {
+    return <div className="text-center py-20"><h1>Access restricted</h1>
+      <button onClick={handleLogout}>Sign out</button></div>;
+  }
 
   return (
     <div className="max-w-4xl mx-auto space-y-12">
@@ -76,10 +79,6 @@ export default function AdminDashboard() {
 
       <CertificateUpload />
       
-      {/* Future sections for Projects and Achievements can go here */}
-      <div className="p-6 rounded-2xl bg-white/[0.01] border border-dashed border-white/10 text-center text-gray-500 font-sans text-sm">
-        Extensible Architecture Area: Add Project and Achievement Uploads Here
-      </div>
     </div>
   );
 }

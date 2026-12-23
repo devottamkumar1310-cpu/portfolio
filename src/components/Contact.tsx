@@ -3,7 +3,9 @@ import { Mail, Github, Linkedin, Send, CheckCircle2, Loader2, AlertCircle, Brief
 import { BIO_SUMMARY } from "../data";
 import { motion, AnimatePresence } from "motion/react";
 
-export default function Contact() {
+export default function Contact({ embedded = false } = {}) {
+  const Subheading = embedded ? "h3" : "h2";
+  const Heading = embedded ? "h2" : "h1";
   const [formState, setFormState] = useState({ name: "", company: "", email: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -59,9 +61,9 @@ export default function Contact() {
           className="space-y-2"
         >
           <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Communication</span>
-          <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+          <Heading className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             Get In Touch
-          </h2>
+          </Heading>
           <p className="text-xs text-gray-400 max-w-xl font-sans leading-relaxed">
             I'm open to full-time roles, academic collaborations, and I also take on freelance/contract work.
           </p>
@@ -104,7 +106,7 @@ export default function Contact() {
             className="md:col-span-5 p-6 rounded-[24px] liquid-glass-card card-contact flex flex-col justify-between space-y-6"
           >
             <div className="space-y-4">
-              <h3 className="text-sm font-semibold text-white font-sans text-left">Direct Channels</h3>
+              <Subheading className="text-sm font-semibold text-white font-sans text-left">Direct Channels</Subheading>
               <p className="text-xs text-gray-400 leading-relaxed font-sans text-left">
                 Feel free to email me directly or connect with me via LinkedIn and GitHub. I look forward to hearing from you.
               </p>
@@ -115,7 +117,7 @@ export default function Contact() {
                 <div className="flex items-center space-x-3 p-3 rounded-xl bg-white/[0.01] border border-white/5 text-xs liquid-glass-contact-item">
                   <Mail className="h-4.5 w-4.5 text-cyan-400 shrink-0" />
                   <div className="truncate">
-                    <span className="text-[9px] font-mono text-gray-500 uppercase block font-bold leading-normal">Email Address</span>
+                    <span className="text-[9px] font-mono text-gray-400 uppercase block font-bold leading-normal">Email Address</span>
                     <a href={`mailto:${BIO_SUMMARY.email}`} className="text-gray-300 hover:text-cyan-400 transition-colors truncate block">{BIO_SUMMARY.email}</a>
                   </div>
                 </div>
@@ -123,7 +125,7 @@ export default function Contact() {
                 <div className="flex items-center space-x-3 p-3 rounded-xl bg-white/[0.01] border border-white/5 text-xs liquid-glass-contact-item">
                   <Github className="h-4.5 w-4.5 text-violet-400 shrink-0" />
                   <div className="truncate">
-                    <span className="text-[9px] font-mono text-gray-500 uppercase block font-bold leading-normal">GitHub Profile</span>
+                    <span className="text-[9px] font-mono text-gray-400 uppercase block font-bold leading-normal">GitHub Profile</span>
                     <a href={BIO_SUMMARY.github} target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-blue-400 transition-colors truncate block">
                       {BIO_SUMMARY.github.replace("https://", "")}
                     </a>
@@ -133,7 +135,7 @@ export default function Contact() {
                 <div className="flex items-center space-x-3 p-3 rounded-xl bg-white/[0.01] border border-white/5 text-xs liquid-glass-contact-item">
                   <Linkedin className="h-4.5 w-4.5 text-cyan-400 shrink-0" />
                   <div className="truncate">
-                    <span className="text-[9px] font-mono text-gray-500 uppercase block font-bold leading-normal">LinkedIn Network</span>
+                    <span className="text-[9px] font-mono text-gray-400 uppercase block font-bold leading-normal">LinkedIn Network</span>
                     <a href={BIO_SUMMARY.linkedin} target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-cyan-400 transition-colors truncate block">
                       {BIO_SUMMARY.linkedin.replace("https://", "").replace("www.", "")}
                     </a>
@@ -158,9 +160,9 @@ export default function Contact() {
                   <CheckCircle2 className="h-5 w-5 text-emerald-400" />
                 </div>
                 <div className="space-y-1.5">
-                  <h3 className="text-sm font-semibold text-white">Message Sent</h3>
+                  <Subheading className="text-sm font-semibold text-white">Message Sent</Subheading>
                   <p className="text-xs text-gray-400 max-w-sm leading-relaxed font-sans mx-auto">
-                    Thank you for reaching out! I have received your message and will respond as soon as possible.
+                    Thanks for getting in touch. Your message has been submitted.
                   </p>
                 </div>
                 <button
@@ -176,55 +178,55 @@ export default function Contact() {
                 {/* Form fields */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5 text-left font-sans">
-                    <label className="text-[9.5px] font-mono text-gray-500 uppercase block font-bold">Your Name*</label>
+                    <label htmlFor="contact-name" className="text-xs font-mono text-gray-400 uppercase block font-bold">Your Name*</label>
                     <input
                       type="text"
                       required
-                      value={formState.name}
+                      id="contact-name" name="name" maxLength={200} value={formState.name}
                       onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                       placeholder="Rachel Green"
-                      className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-205 placeholder-zinc-700 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300"
+                      className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 placeholder-zinc-400 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300"
                     />
                   </div>
                   
                   <div className="space-y-1.5 text-left font-sans">
-                    <label className="text-[9.5px] font-mono text-gray-500 uppercase block font-bold">Company / Organization</label>
+                    <label htmlFor="contact-company" className="text-xs font-mono text-gray-400 uppercase block font-bold">Company / Organization</label>
                     <input
                       type="text"
-                      value={formState.company}
+                      id="contact-company" name="company" maxLength={200} value={formState.company}
                       onChange={(e) => setFormState({ ...formState, company: e.target.value })}
                       placeholder="e.g. Acme Corp"
-                      className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-205 placeholder-zinc-700 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300"
+                      className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 placeholder-zinc-400 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1.5 text-left font-sans">
-                  <label className="text-[9.5px] font-mono text-gray-500 uppercase block font-bold">Your Email Address*</label>
+                  <label htmlFor="contact-email" className="text-xs font-mono text-gray-400 uppercase block font-bold">Your Email Address*</label>
                   <input
                     type="email"
                     required
-                    value={formState.email}
+                    id="contact-email" name="email" maxLength={200} value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     placeholder="rachel@company.com"
-                    className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-205 placeholder-zinc-700 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300"
+                    className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 placeholder-zinc-400 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300"
                   />
                 </div>
 
                 <div className="space-y-1.5 text-left font-sans">
-                  <label className="text-[9.5px] font-mono text-gray-500 uppercase block font-bold">Message*</label>
+                  <label htmlFor="contact-message" className="text-xs font-mono text-gray-400 uppercase block font-bold">Message*</label>
                   <textarea
                     required
                     rows={4}
-                    value={formState.message}
+                    id="contact-message" name="message" maxLength={5000} value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     placeholder="Describe your project, question, or opportunity..."
-                    className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-205 placeholder-zinc-700 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300 h-28 leading-relaxed resize-none"
+                    className="w-full bg-[#020308] border border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-gray-200 placeholder-zinc-400 focus:outline-none focus:border-cyan-500/80 focus:shadow-[0_0_15px_-3px_rgba(6,182,212,0.35)] focus:ring-1 focus:ring-cyan-500/20 transition-all duration-300 h-28 leading-relaxed resize-none"
                   />
                 </div>
 
                 <button
-                  type="submit"
+                  type="submit" aria-busy={isSubmitting}
                   disabled={isSubmitting}
                   className="w-full h-11 liquid-glass-btn-primary disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-xs tracking-wider rounded-xl flex items-center justify-center space-x-2 cursor-pointer"
                 >
@@ -254,7 +256,7 @@ export default function Contact() {
             initial={{ opacity: 0, y: 18, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            className={`fixed bottom-6 right-6 z-50 flex items-center space-x-3 px-4.5 py-3 rounded-xl border backdrop-blur-xl shadow-2xl ${
+            role="status" className={`fixed bottom-6 right-6 z-50 flex items-center space-x-3 px-4.5 py-3 rounded-xl border backdrop-blur-xl shadow-2xl ${
               toast.type === "success" 
                 ? "bg-emerald-950/80 border-emerald-500/20 text-emerald-300"
                 : "bg-red-950/80 border-red-500/20 text-red-300"

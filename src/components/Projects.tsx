@@ -46,7 +46,7 @@ const TechBadge = ({ tech }: { tech: string }) => (
   </span>
 );
 
-export default function Projects() {
+export default function Projects({ embedded = false } = {}) {
   const { slug } = useParams<{ slug: string }>();
 
   // If a slug is specified in the URL, render the case study page
@@ -80,13 +80,15 @@ export default function Projects() {
   }
 
   // Otherwise, render the Homepage Showcase
-  return <ShowcaseGrid />;
+  return <ShowcaseGrid embedded={embedded} />;
 }
 
 // --------------------------------------------------
 // SECTION: HOMEPAGE SHOWCASE
 // --------------------------------------------------
-function ShowcaseGrid() {
+function ShowcaseGrid({ embedded }: {embedded:boolean}) {
+  const Subheading = embedded ? "h3" : "h2";
+  const Heading = embedded ? "h2" : "h1";
   // Split projects based on layout hierarchy
   const eveProj = PROJECTS.find(p => p.id === "eve");
   const fridayProj = PROJECTS.find(p => p.id === "friday");
@@ -95,11 +97,11 @@ function ShowcaseGrid() {
 
   return (
     <section id="projects" className="py-12 border-t border-white/5 text-left relative z-10">
-      <SEOHead
+      {!embedded && <SEOHead
         title="Products & Systems | Devottam Kumar — AI & Backend Systems Engineer"
         description="Explore production-grade SaaS engines, AI study planners, and telemetry systems engineered by Devottam Kumar (IIT Patna)."
         canonicalPath="/projects"
-      />
+      />}
       <div className="max-w-4xl mx-auto space-y-12">
         
         {/* Section Header */}
@@ -113,9 +115,9 @@ function ShowcaseGrid() {
           <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">
             / Selected Works
           </span>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
+          <Heading className="text-3xl sm:text-4xl font-semibold text-white tracking-tight">
             Products & Systems
-          </h2>
+          </Heading>
           <p className="text-sm text-gray-400 max-w-2xl leading-relaxed">
             A portfolio of production-grade SaaS engines, cognitive AI tools, and technical architectures built with clean code and high performance.
           </p>
@@ -159,9 +161,9 @@ function ShowcaseGrid() {
                       </div>
 
                       <div>
-                        <h3 className="text-3xl font-bold text-white tracking-tight">
+                        <Subheading className="text-3xl font-bold text-white tracking-tight">
                           {eveProj.title}
-                        </h3>
+                        </Subheading>
                         <p className="text-cyan-300/90 font-mono text-xs mt-1 font-medium tracking-wide">
                           {eveProj.tagline}
                         </p>
@@ -251,9 +253,9 @@ function ShowcaseGrid() {
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors">
+                      <Subheading className="text-xl font-bold text-white tracking-tight group-hover:text-cyan-400 transition-colors">
                         {fridayProj.title}
-                      </h3>
+                      </Subheading>
                       <p className="text-xs text-gray-400 font-mono mt-0.5">
                         {fridayProj.tagline}
                       </p>
@@ -261,6 +263,7 @@ function ShowcaseGrid() {
 
                     <p className="text-xs text-gray-400 leading-relaxed font-sans">
                       {fridayProj.description}
+                      <Link className="block mt-3 text-cyan-300 underline" to="/projects/friday">Explore FRIDAY</Link>
                     </p>
 
                     <div className="space-y-1.5">
@@ -317,9 +320,9 @@ function ShowcaseGrid() {
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-indigo-400 transition-colors">
+                      <Subheading className="text-xl font-bold text-white tracking-tight group-hover:text-indigo-400 transition-colors">
                         {slayersProj.title}
-                      </h3>
+                      </Subheading>
                       <p className="text-xs text-gray-400 font-mono mt-0.5">
                         {slayersProj.tagline}
                       </p>
@@ -409,9 +412,9 @@ function ShowcaseGrid() {
                     </div>
 
                     <div>
-                      <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-violet-400 transition-colors">
+                      <Subheading className="text-xl font-bold text-white tracking-tight group-hover:text-violet-400 transition-colors">
                         {nasaProj.title}
-                      </h3>
+                      </Subheading>
                       <p className="text-xs text-violet-300/80 font-mono mt-0.5">
                         {nasaProj.tagline}
                       </p>
@@ -419,6 +422,7 @@ function ShowcaseGrid() {
 
                     <p className="text-xs text-gray-400 leading-relaxed font-sans">
                       {nasaProj.description}
+                      <Link className="block mt-3 text-violet-300 underline" to="/projects/nasa-space-apps">Read the case study</Link>
                     </p>
 
                     <div className="space-y-1.5">
@@ -1022,10 +1026,10 @@ function CaseStudyView({ project }: { project: any }) {
             {project.technicalChallenges.map((challenge: any, i: number) => (
               <div key={i} className="p-6 rounded-2xl bg-white/[0.01] border border-white/5 space-y-4 flex flex-col justify-between">
                 <div className="space-y-2">
-                  <h4 className="text-sm font-bold text-white flex items-center space-x-2">
+                  <h2 className="text-sm font-bold text-white flex items-center space-x-2">
                     <span className="w-1.5 h-1.5 bg-red-400 rounded-full shrink-0" />
                     <span>{challenge.title}</span>
-                  </h4>
+                  </h2>
                   
                   <div className="space-y-2 font-sans text-xs">
                     <div className="space-y-0.5">

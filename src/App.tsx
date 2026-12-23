@@ -1,20 +1,20 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 
 // Sub-components
-import CosmicBackground from "./components/CosmicBackground";
+import Background from "./components/Background";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import CurrentlyBuilding from "./components/CurrentlyBuilding";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Certificates from "./components/Certificates";
-import Resume from "./components/Resume";
+const Resume = lazy(() => import("./components/Resume"));
 import Timeline from "./components/Timeline";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import AdminDashboard from "./components/admin/AdminDashboard";
+const AdminDashboard = lazy(() => import("./components/admin/AdminDashboard"));
 
 import About from "./components/About";
 import SEOHead from "./components/SEOHead";
@@ -54,7 +54,7 @@ function AppContent() {
     <div className="min-h-screen bg-transparent text-[#e5e7eb] font-sans relative selection:bg-cyan-500/20 selection:text-cyan-200 overflow-x-hidden flex flex-col justify-between print:bg-white print:text-black">
       
       {/* Dynamic Cosmic Deep-Space Visual System */}
-      <CosmicBackground />
+      <Background />
 
       <div>
         {/* Core Header Navigation */}
@@ -74,6 +74,7 @@ function AppContent() {
               transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
               className="print:opacity-100 print:transform-none"
             >
+              <Suspense fallback={<p role="status" className="p-12">Loading…</p>}>
               <Routes>
                 <Route path="/" element={
                   <div className="space-y-6">
@@ -84,12 +85,12 @@ function AppContent() {
                     />
                     <Hero onTabChange={(tab: "projects" | "resume") => handleTabChange(tab)} />
                     <About />
-                    <Projects />
+                    <Projects embedded />
                     <CurrentlyBuilding />
                     <Timeline />
                     <Skills />
-                    <Certificates />
-                    <Contact />
+                    <Certificates embedded />
+                    <Contact embedded />
                   </div>
                 } />
 
@@ -113,7 +114,7 @@ function AppContent() {
                     <SEOHead
                       title="Certificate Verification | Devottam Kumar"
                       description="Verified credential details and proof of achievement for Devottam Kumar."
-                      canonicalPath="/certificates"
+                      canonicalPath={location.pathname}
                     />
                     <Certificates />
                   </>
@@ -138,7 +139,7 @@ function AppContent() {
                     <Contact />
                   </>
                 } />
-                <Route path="/admin" element={<AdminDashboard />} />
+                <Route path="/admin" element={<><SEOHead title="Administration" canonicalPath="/admin" description="Portfolio administration" /><AdminDashboard /></>} />
 
                 {/* Wildcard 404 handler */}
                 <Route path="*" element={
@@ -156,6 +157,7 @@ function AppContent() {
                   </div>
                 } />
               </Routes>
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>

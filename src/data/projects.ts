@@ -67,13 +67,13 @@ export const PROJECTS: Project[] = [
       "Aggregated data across 3 core operational modules (AI Assistant, Inventory, Financials) in a single platform.",
       "Orchestrated 2 independent AI agents managing query analysis and alert generation.",
       "Reduced manual inventory forecasting time from hours to instantaneous dashboard indicators.",
-      "Achieved sub-100ms response times for core API transactional queries."
+      "Implemented transactional queries for inventory updates and order processing."
     ],
     lessonsLearned: "Building EVE highlighted the necessity of shifting complex security logic to the database layer via row-level security and indexing, and proved that using LLMs as structured action-compilers is far more robust than letting them read and reason over large raw text outputs.",
     screenshots: ["/assets/eve_landing.png"],
     // Backwards compatibility fields for Resume/Header
     techStack: ["Next.js 15", "FastAPI", "PostgreSQL", "Google Gemini API", "Cloud Run"],
-    githubLink: "https://github.com/devottamkumar1310-cpu",
+    githubLink: "https://github.com/devottamkumar1310-cpu/EVE-Inventory-Intelligence",
     liveLink: "https://www.eveinventory.in",
     vision: "To extend the inventory product into a unified decision layer across sales, inventory, and financial data, with real-time forecasting and conversational queries over each."
   },
@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
     lessonsLearned: "FRIDAY reinforced that planning quality is bounded by input quality. Short structured diagnostics yield far better personalization than inferring learner behavior from unstructured interaction logs.",
     // Backwards compatibility fields for Resume/Header
     techStack: ["Next.js 15", "FastAPI", "PostgreSQL", "Python", "Tailwind CSS"],
-    githubLink: "https://github.com/devottamkumar1310-cpu",
+    githubLink: "https://github.com/devottamkumar1310-cpu/Friday",
     vision: "A study planning system that holds syllabus deadlines and daily capacity as hard constraints while adapting to real learner behavior.",
     currentProgress: "Focusing on the Scheduling Engine, Assessment Framework, Recommendation System, Analytics Dashboard, and Planning Intelligence Layer."
   },
@@ -250,30 +250,12 @@ export const PROJECTS: Project[] = [
     lessonsLearned: "The NASA challenge was an intense lesson in scoping: when building under extreme time pressure, choosing standard, reliable, zero-overhead vanilla web technologies (HTML/CSS/JS) is often faster and less error-prone than wasting hours debugging framework configuration issues.",
     // Backwards compatibility fields for Resume/Header
     techStack: ["HTML", "CSS", "JavaScript"],
-    githubLink: "https://github.com/devottamkumar1310-cpu",
+
     responsibilities: [
       "Frontend implementation of the user interface using clean web structures",
       "Testing key interactive components for responsive stability",
       "Debugging client-side code and improving cross-browser compatibility",
       "Supporting technical presentation formulation for evaluation panels"
     ]
-  },
-  {
-    id: "slayers",
-    title: "Slayers",
-    tagline: "Interactive Web Application & Frontend Architecture",
-    category: "Web & Software Architecture",
-    status: "Completed & Deployed",
-    period: "2025",
-    importanceLevel: "supporting",
-    description: "Interactive web application built with modern TypeScript and responsive UI component structures, hosted on Vercel.",
-    keyCapabilities: [
-      "Responsive UI component layout and styling",
-      "Client-side state management and user interactions",
-      "Clean architecture with modular TypeScript design"
-    ],
-    techStack: ["TypeScript", "React", "Tailwind CSS", "Vercel"],
-    githubLink: "https://github.com/devottamkumar1310-cpu/Slayers",
-    liveLink: "https://slayers-amber.vercel.app/"
   }
 ];

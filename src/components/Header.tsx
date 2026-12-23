@@ -21,7 +21,7 @@ export default function Header({ currentTab }: HeaderProps) {
   ];
 
   return (
-    <header className="sticky top-4 z-50 mx-4 md:mx-auto max-w-4xl liquid-glass-navbar rounded-full print:hidden">
+    <header onKeyDown={e => { if (e.key === "Escape") setMobileMenuOpen(false); }} className="sticky top-4 z-50 mx-4 md:mx-auto max-w-4xl liquid-glass-navbar rounded-full print:hidden">
       <div className="px-6 h-14 flex items-center justify-between relative">
         
         {/* Name Logo */}
@@ -81,6 +81,8 @@ export default function Header({ currentTab }: HeaderProps) {
         {/* Mobile menu trigger */}
         <div className="flex md:hidden items-center">
           <button
+            aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-1.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-full transition-all border border-white/5 cursor-pointer"
           >

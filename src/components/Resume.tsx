@@ -87,7 +87,7 @@ export default function Resume() {
         >
           <div className="space-y-1">
             <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Profile</span>
-            <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Professional Resume</h2>
+            <p className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">Professional Resume</p>
             <p className="text-xs text-gray-400">A polished brief of engineering expertise, current builds, and experience.</p>
           </div>
           
@@ -150,12 +150,11 @@ export default function Resume() {
 
               {/* Action buttons on screen, clean contacts list for screen & print */}
               <div className="flex flex-wrap items-center gap-3 pt-1.5 print:hidden">
-                <button
-                  onClick={() => window.print()}
+                <a href="/Devottam-Kumar-Resume.pdf" download
                   className="px-4 py-2 bg-white text-black hover:bg-gray-100 rounded-lg text-xs font-bold transition-all cursor-pointer shadow-sm"
                 >
                   Download PDF
-                </button>
+                </a>
                 <Link
                   to="/contact"
                   className="px-4 py-2 bg-white/5 hover:bg-white/10 text-white rounded-lg border border-white/10 text-xs font-semibold transition-all cursor-pointer"
@@ -206,7 +205,7 @@ export default function Resume() {
           <div className="space-y-4 border-b border-white/5 pb-8 print:border-gray-200 print:pb-6">
             <div className="flex items-center space-x-2 text-xs border-b border-white/5 print:border-gray-250 pb-1.5">
               <GraduationCap className="h-4 w-4 text-cyan-500 print:text-cyan-700 shrink-0" />
-              <span className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Education</span>
+              <h2 className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Education</h2>
             </div>
             
             <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
@@ -236,17 +235,17 @@ export default function Resume() {
           <div className="space-y-4 border-b border-white/5 pb-8 print:border-gray-200 print:pb-6">
             <div className="flex items-center space-x-2 text-xs border-b border-white/5 print:border-gray-250 pb-1.5">
               <Briefcase className="h-4 w-4 text-cyan-500 print:text-cyan-700 shrink-0" />
-              <span className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Experience</span>
+              <h2 className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Experience</h2>
             </div>
 
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row justify-between items-start gap-1">
                 <div>
-                  <h3 className="text-base font-bold text-white print:text-black">Project Contributor</h3>
+                  <h3 className="text-base font-bold text-white print:text-black">Hackathon Team Member</h3>
                   <p className="text-sm text-cyan-400 print:text-cyan-700 font-semibold font-mono">NASA Space Apps Challenge</p>
                 </div>
                 <div className="text-left sm:text-right font-mono text-xs text-gray-400 print:text-gray-600">
-                  <p className="font-semibold">2025 - 2025</p>
+                  <p className="font-semibold">Oct 2025</p>
                   <p className="text-[10px] uppercase">Remote</p>
                 </div>
               </div>
@@ -274,7 +273,7 @@ export default function Resume() {
           <div className="space-y-4 border-b border-white/5 pb-8 print:border-gray-200 print:pb-6">
             <div className="flex items-center space-x-2 text-xs border-b border-white/5 print:border-gray-250 pb-1.5">
               <Sparkles className="h-4 w-4 text-cyan-500 print:text-cyan-700 shrink-0" />
-              <span className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Featured Project</span>
+              <h2 className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Featured Project</h2>
             </div>
 
             {/* EVE Card - Prominent styling with border, background glow, and full link */}
@@ -285,9 +284,9 @@ export default function Resume() {
                 <div className="flex justify-between items-start gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2.5">
-                      <h4 className="text-base font-bold text-white print:text-black group-hover:text-cyan-300 transition-colors">
+                      <h3 className="text-base font-bold text-white print:text-black group-hover:text-cyan-300 transition-colors">
                         EVE
-                      </h4>
+                      </h3>
                       <span className="text-[9px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-mono tracking-wider uppercase print:bg-gray-150 print:text-black print:border-gray-300">
                         Primary Visual Highlight
                       </span>
@@ -330,7 +329,7 @@ export default function Resume() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <span className="text-cyan-400 print:text-cyan-700 shrink-0 mt-1.5 h-1.5 w-1.5 rounded-full bg-cyan-400/70 print:bg-cyan-700"></span>
-                    <span>Deployed on FastAPI, Supabase, and Cloud Run event routing, holding sub-100ms on core transactional APIs.</span>
+                    <span>Deployed FastAPI services with Supabase and Cloud Run for inventory operations.</span>
                   </li>
                 </ul>
 
@@ -354,7 +353,7 @@ export default function Resume() {
           <div className="space-y-4 border-b border-white/5 pb-8 print:border-gray-200 print:pb-6">
             <div className="flex items-center space-x-2 text-xs border-b border-white/5 print:border-gray-250 pb-1.5">
               <Layers className="h-4 w-4 text-cyan-500 print:text-cyan-700 shrink-0" />
-              <span className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Active Project</span>
+              <h2 className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Active Project</h2>
             </div>
 
             {/* FRIDAY - Minimal, clean, secondary project layout */}
@@ -363,9 +362,9 @@ export default function Resume() {
                 <div className="flex justify-between items-start gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center space-x-2">
-                      <h4 className="text-base font-bold text-gray-200 print:text-black group-hover:text-white transition-colors">
+                      <h3 className="text-base font-bold text-gray-200 print:text-black group-hover:text-white transition-colors">
                         FRIDAY
-                      </h4>
+                      </h3>
                       <span className="text-[9px] px-2 py-0.5 rounded-full bg-white/5 text-gray-400 border border-white/10 font-mono tracking-wider uppercase print:bg-gray-100 print:text-gray-800">
                         Secondary Project
                       </span>
@@ -432,7 +431,7 @@ export default function Resume() {
           <div className="space-y-4 border-b border-white/5 pb-8 print:border-gray-200 print:pb-6">
             <div className="flex items-center space-x-2 text-xs border-b border-white/5 print:border-gray-250 pb-1.5">
               <Cpu className="h-4 w-4 text-cyan-500 print:text-cyan-700 shrink-0" />
-              <span className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Technical Expertise</span>
+              <h2 className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Technical Expertise</h2>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -467,7 +466,7 @@ export default function Resume() {
           <div className="space-y-3.5">
             <div className="flex items-center space-x-2 text-xs border-b border-white/5 print:border-gray-250 pb-1.5">
               <Compass className="h-4 w-4 text-cyan-500 print:text-cyan-700 shrink-0" />
-              <span className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Areas of Focus</span>
+              <h2 className="tracking-widest font-mono text-[10px] uppercase font-bold text-gray-400 print:text-gray-700">Areas of Focus</h2>
             </div>
             
             <div className="flex flex-wrap gap-2 pt-0.5">

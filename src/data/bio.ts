@@ -1,7 +1,7 @@
 export const BIO_SUMMARY = {
   name: "Devottam Kumar",
-  title: "Building AI Systems That Turn Data Into Decisions",
-  subtitle: "I am Devottam Kumar, a Computer Science & Data Analytics student at IIT Patna. I build AI-powered products, backend systems, and intelligent software platforms. Creator of EVE and currently building FRIDAY.",
+  title: "I build backend systems and applied AI software.",
+  subtitle: "I study Computer Science & Data Analytics at IIT Patna. I built EVE to help businesses manage inventory and I’m building FRIDAY to help students plan what to study next.",
   aboutText: "I build software products that solve real problems. I am currently focused on architecting intelligent backends, integrating AI workflows, and building scalable data-driven systems.\n\nWhile pursuing my degree at IIT Patna, I dedicate my time to engineering products like EVE (an AI business operating system) and FRIDAY. My core competencies lie in backend logic, API design, database modeling, and integrating LLMs to create production-grade tools.",
   email: "devottamkumar7@gmail.com",
   emailRaw: "devottamkumar7@gmail.com",

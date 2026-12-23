@@ -45,21 +45,16 @@ export default function CertificateUpload() {
       if (!file) throw new Error("A certificate file is required.");
       if (!formData.title || !formData.issuer) throw new Error("Title and Issuer are required.");
 
-      // 1. Upload File to Supabase Storage
-      const fileExt = file.name.split('.').pop();
-      const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
-      const filePath = `certificates/${fileName}`;
-
-      const { error: uploadError, data } = await supabase.storage
-        .from('certificate_files')
-        .upload(filePath, file);
-
-      if (uploadError) throw uploadError;
-
-      // 2. Get Public URL
-      const { data: { publicUrl } } = supabase.storage
-        .from('certificate_files')
-        .getPublicUrl(filePath);
+      if (!supabase || !formData.date) throw new Error("A date and active session are required.");
+      if (formData.verificationLink && !/^https:\/\//i.test(formData.verificationLink)) throw new Error("Use an HTTPS verification link.");
+      const extensions: Record<string,string> = {"application/pdf":"pdf","image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
+      const ext = extensions[file.type];
+      if (!ext || file.size > 5242880 || !file.size) throw new Error("Choose a PDF, PNG, JPEG or WebP up to 5 MB.");
+      const filePath = `certificates/${crypto.randomUUID()}.${ext}`;
+      const bucket = supabase.storage.from('certificate_files');
+      const {error: uploadError} = await bucket.upload(filePath,file,{contentType:file.type});
+      if (uploadError) throw new Error("Upload failed. Check access and file format.");
+      const {data:{publicUrl}} = bucket.getPublicUrl(filePath);
 
       // 3. Process Metadata
       const skillsArray = formData.skills.split(',').map(s => s.trim()).filter(Boolean);
@@ -72,13 +67,16 @@ export default function CertificateUpload() {
           issue_date: formData.date,
           category: formData.category,
           skills: skillsArray,
-          verification_url: formData.verificationLink || publicUrl, // Fallback to public URL if no official link
+          verification_url: formData.verificationLink || null,
           file_url: publicUrl,
           featured: formData.featured
         }
       ]);
 
-      if (dbError) throw dbError;
+      if (dbError) {
+        await bucket.remove([filePath]);
+        throw new Error("Could not publish this certificate.");
+      }
 
       setSuccess(true);
       // Reset form on success
@@ -104,7 +102,7 @@ export default function CertificateUpload() {
       <div>
         <h3 className="text-xl font-bold text-white tracking-tight">Upload New Certificate</h3>
         <p className="text-sm text-gray-400 font-sans mt-1">
-          Upload a PDF or image file and enter the certificate details.
+          Files are public. Upload only certificates approved for publication (5 MB maximum).
         </p>
       </div>
 
@@ -113,9 +111,9 @@ export default function CertificateUpload() {
         {/* Basic Information */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="space-y-2">
-            <label className="text-xs font-mono uppercase tracking-widest text-gray-400">Title</label>
+            <label htmlFor="title" className="text-xs font-mono uppercase tracking-widest text-gray-400">Title</label>
             <input 
-              name="title" 
+              id="title" name="title"
               value={formData.title} 
               onChange={handleChange} 
               required
@@ -125,9 +123,9 @@ export default function CertificateUpload() {
           </div>
           
           <div className="space-y-2">
-            <label className="text-xs font-mono uppercase tracking-widest text-gray-400">Issuing Organization</label>
+            <label htmlFor="issuer" className="text-xs font-mono uppercase tracking-widest text-gray-400">Issuing Organization</label>
             <input 
-              name="issuer" 
+              id="issuer" name="issuer"
               value={formData.issuer} 
               onChange={handleChange} 
               required
@@ -137,9 +135,9 @@ export default function CertificateUpload() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-mono uppercase tracking-widest text-gray-400">Category</label>
+            <label htmlFor="category" className="text-xs font-mono uppercase tracking-widest text-gray-400">Category</label>
             <select 
-              name="category" 
+              id="category" name="category"
               value={formData.category} 
               onChange={handleChange} 
               className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors"
@@ -151,9 +149,9 @@ export default function CertificateUpload() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-mono uppercase tracking-widest text-gray-400">Date Completed</label>
+            <label htmlFor="date" className="text-xs font-mono uppercase tracking-widest text-gray-400">Date Completed</label>
             <input 
-              name="date" 
+              id="date" name="date"
               value={formData.date} 
               onChange={handleChange} 
               className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" 
@@ -164,9 +162,9 @@ export default function CertificateUpload() {
 
         {/* Detailed Information */}
         <div className="space-y-2">
-          <label className="text-xs font-mono uppercase tracking-widest text-gray-400">Skills Gained (Comma Separated)</label>
+          <label htmlFor="skills" className="text-xs font-mono uppercase tracking-widest text-gray-400">Skills Gained (Comma Separated)</label>
           <input 
-            name="skills" 
+            id="skills" name="skills"
             value={formData.skills} 
             onChange={handleChange} 
             className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500 transition-colors" 
@@ -175,9 +173,9 @@ export default function CertificateUpload() {
         </div>
 
         <div className="space-y-2">
-          <label className="text-xs font-mono uppercase tracking-widest text-gray-400">Official Verification URL (Optional)</label>
+          <label htmlFor="verificationLink" className="text-xs font-mono uppercase tracking-widest text-gray-400">Official Verification URL (Optional)</label>
           <input 
-            name="verificationLink" 
+            id="verificationLink" name="verificationLink"
             type="url"
             value={formData.verificationLink} 
             onChange={handleChange} 
@@ -189,7 +187,7 @@ export default function CertificateUpload() {
         {/* File Upload and Flags */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-2 flex-1">
-            <label className="text-xs font-mono uppercase tracking-widest text-gray-400 block">Certificate File (PDF or Image)</label>
+            <label htmlFor="file-upload" className="text-xs font-mono uppercase tracking-widest text-gray-400 block">Certificate File (PDF or Image)</label>
             <input 
               id="file-upload"
               type="file" 

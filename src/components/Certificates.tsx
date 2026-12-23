@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
-import { CERTIFICATES } from "../data";
+import { CERTIFICATES as initial } from "../data";
 import { Certificate } from "../types";
 import { 
   Award, 
@@ -17,7 +17,20 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
-export default function Certificates() {
+export default function Certificates({ embedded = false } = {}) {
+  const enabled = Boolean(import.meta.env.VITE_SUPABASE_URL && import.meta.env.VITE_SUPABASE_ANON_KEY);
+  const [CERTIFICATES,setList] = useState(initial);
+  const [pending,setPending] = useState(enabled);
+  const [failed,setFailed] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    let current = true;
+    import('../lib/supabase').then(m => m.published())
+      .then(rows => { if (current) setList([...initial,...rows]); })
+      .catch(() => { if (current) setFailed(true); })
+      .finally(() => { if (current) setPending(false); });
+    return () => { current = false; };
+  },[enabled]);
   const { id } = useParams<{ id: string }>();
   const [activePreviewCert, setActivePreviewCert] = useState<Certificate | null>(null);
 
@@ -25,10 +38,12 @@ export default function Certificates() {
   if (id) {
     const cert = CERTIFICATES.find((c) => c.id === id);
 
+    if (!cert && pending) return <p role="status">Loading certificate…</p>;
+    if (!cert && failed) return <p role="alert">Unable to load certificate. Please try again later.</p>;
     if (!cert) {
       return (
         <div className="py-24 text-center space-y-6">
-          <h2 className="text-3xl font-bold text-white">Certificate Not Found</h2>
+          <h1 className="text-3xl font-bold text-white">Certificate Not Found</h1>
           <p className="text-gray-400 text-sm max-w-md mx-auto">
             The certificate details you requested could not be found.
           </p>
@@ -61,7 +76,8 @@ export default function Certificates() {
   // Otherwise, render the standard Certificates list view
   return (
     <>
-      <CertificatesListView onPreview={(cert) => setActivePreviewCert(cert)} />
+      {failed && <p role="status">Additional certificates are temporarily unavailable.</p>}
+      <CertificatesListView embedded={embedded} certificates={CERTIFICATES} onPreview={(cert) => setActivePreviewCert(cert)} />
       <AnimatePresence>
         {activePreviewCert && (
           <CertificateLightbox 
@@ -78,10 +94,13 @@ export default function Certificates() {
 // VIEW: CERTIFICATES LIST
 // --------------------------------------------------
 interface CertificatesListViewProps {
+  embedded: boolean;
+  certificates: Certificate[];
   onPreview: (cert: Certificate) => void;
 }
 
-function CertificatesListView({ onPreview }: CertificatesListViewProps) {
+function CertificatesListView({ onPreview, certificates: CERTIFICATES, embedded }: CertificatesListViewProps) {
+  const Heading = embedded ? "h2" : "h1";
   const isSingle = CERTIFICATES.length === 1;
 
   return (
@@ -98,13 +117,13 @@ function CertificatesListView({ onPreview }: CertificatesListViewProps) {
         >
           <div className="space-y-2">
             <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Proven Capabilities</span>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight flex items-center gap-3">
+            <Heading className="text-3xl sm:text-4xl font-semibold text-white tracking-tight flex items-center gap-3">
               <Award className="h-8 w-8 text-cyan-400" />
               <span>Certificates & Recognition</span>
-            </h2>
+            </Heading>
           </div>
           <p className="text-sm text-gray-400 font-sans leading-relaxed max-w-xl">
-            Official records of technical certifications and competitive hackathon achievements. Preview documents directly in the portfolio or download authentic PDFs.
+            Official records of technical certifications and competitive hackathon achievements. Preview documents directly in the portfolio or open original files.
           </p>
         </motion.div>
 
@@ -163,11 +182,11 @@ export function CertificateCard({ certificate, onPreview }: CertificateCardProps
       <div className="space-y-4">
         {/* Certificate Image Frame */}
         <div 
-          onClick={onPreview}
+          role="button" tabIndex={0} onKeyDown={e => {if(e.key === "Enter") onPreview();}} onClick={onPreview}
           className="relative aspect-[1.414] overflow-hidden border-b border-white/5 bg-black/40 cursor-pointer group/image"
         >
           <img 
-            src={certificate.image} 
+            loading="lazy" src={certificate.image}
             alt={certificate.title} 
             className="w-full h-full object-cover opacity-80 group-hover/image:opacity-100 group-hover/image:scale-[1.015] transition-all duration-500"
           />
@@ -271,11 +290,11 @@ function CertificateDetailView({ certificate, onPreview }: CertificateDetailView
             Certificate Preview (Click to Zoom)
           </span>
           <div 
-            onClick={onPreview}
+            role="button" tabIndex={0} onKeyDown={e => {if(e.key === "Enter") onPreview();}} onClick={onPreview}
             className="rounded-[24px] border border-white/10 bg-black/40 overflow-hidden aspect-[1.414] shadow-2xl relative group cursor-zoom-in"
           >
             <img 
-              src={certificate.image} 
+              loading="lazy" src={certificate.image}
               alt={certificate.title} 
               className="w-full h-full object-contain group-hover:scale-[1.01] transition-transform duration-300"
             />
@@ -297,9 +316,9 @@ function CertificateDetailView({ certificate, onPreview }: CertificateDetailView
             <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest font-bold block">
               / Verified Achievement
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">
               {certificate.title}
-            </h2>
+            </h1>
             {certificate.subtitle && (
               <p className="text-sm text-cyan-200/70 font-medium font-sans">
                 {certificate.subtitle}
@@ -386,7 +405,7 @@ function CertificateDetailView({ certificate, onPreview }: CertificateDetailView
                 className="flex-1 inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-gray-355 border border-white/10 font-bold text-xs transition-all cursor-pointer"
               >
                 <FileDown className="h-3.5 w-3.5" />
-                <span>Download PDF</span>
+                <span>Open original</span>
               </a>
             </div>
             
@@ -499,7 +518,7 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
           style={{ transformOrigin: "center center" }}
         >
           <img 
-            src={certificate.image} 
+            loading="lazy" src={certificate.image}
             alt={certificate.title} 
             className="max-w-full max-h-[72vh] object-contain rounded-lg border border-white/10 shadow-2xl"
             draggable="false"
@@ -521,7 +540,7 @@ export function CertificateLightbox({ certificate, onClose }: CertificateLightbo
             className="flex-1 sm:flex-initial inline-flex items-center justify-center space-x-2 px-5 py-2.5 rounded-xl bg-white text-black hover:bg-gray-150 text-xs font-bold transition-all shadow-md active:scale-98 cursor-pointer"
           >
             <FileDown className="h-4 w-4" />
-            <span>Download Original PDF</span>
+            <span>Open original</span>
           </a>
         </div>
       </div>
