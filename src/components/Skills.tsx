@@ -42,7 +42,7 @@ export default function Skills() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-left space-y-1"
         >
-          <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Core Competencies</span>
+          <span className="chapter-label text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Core Competencies</span>
           <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             Skills
           </h2>

@@ -60,7 +60,7 @@ export default function Contact({ embedded = false } = {}) {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-2"
         >
-          <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Communication</span>
+          <span className="chapter-label text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Communication</span>
           <Heading className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
             Get In Touch
           </Heading>

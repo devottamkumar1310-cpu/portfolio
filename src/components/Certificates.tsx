@@ -116,7 +116,7 @@ function CertificatesListView({ onPreview, certificates: CERTIFICATES, embedded 
           className="text-left space-y-4 w-full"
         >
           <div className="space-y-2">
-            <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Proven Capabilities</span>
+            <span className="chapter-label text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Proven Capabilities</span>
             <Heading className="text-3xl sm:text-4xl font-semibold text-white tracking-tight flex items-center gap-3">
               <Award className="h-8 w-8 text-cyan-400" />
               <span>Certificates & Recognition</span>
@@ -134,7 +134,7 @@ function CertificatesListView({ onPreview, certificates: CERTIFICATES, embedded 
           </div>
         ) : isSingle ? (
           <div className="flex justify-center w-full">
-            <div className="w-full max-w-2xl flex">
+            <div className="single-certificate w-full max-w-2xl flex">
               <CertificateCard 
                 certificate={CERTIFICATES[0]} 
                 onPreview={() => onPreview(CERTIFICATES[0])} 
@@ -179,7 +179,7 @@ export function CertificateCard({ certificate, onPreview }: CertificateCardProps
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className="group liquid-glass-card card-cert rounded-[24px] flex flex-col justify-between overflow-hidden"
     >
-      <div className="space-y-4">
+      <div className="certificate-body space-y-4">
         {/* Certificate Image Frame */}
         <div 
           role="button" tabIndex={0} onKeyDown={e => {if(e.key === "Enter") onPreview();}} onClick={onPreview}
@@ -235,7 +235,7 @@ export function CertificateCard({ certificate, onPreview }: CertificateCardProps
       </div>
 
       {/* Card Actions Footer */}
-      <div className="p-6 pt-0 flex gap-3 border-t border-white/5 mt-4">
+      <div className="certificate-actions p-6 pt-0 flex gap-3 border-t border-white/5 mt-4">
         <button
           onClick={onPreview}
           className="flex-1 inline-flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-white text-black hover:bg-gray-150 text-xs font-bold transition-all cursor-pointer"

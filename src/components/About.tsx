@@ -13,7 +13,7 @@ export default function About(){
   const section = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const {scrollYProgress} = useScroll({target:section,offset:['start start','end end']});
-  const scale = useTransform(scrollYProgress,[0,.86,1],[5.6,1,1]);
+  const scale = useTransform(scrollYProgress,[0,.52,.91,1],[3.3,1.42,1,1]);
   return <section className="introduction">
     <div className="aperture" ref={section}>
       <div className="arch-scene">

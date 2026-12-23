@@ -31,7 +31,7 @@ export default function Timeline() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-left space-y-2"
         >
-          <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Progression</span>
+          <span className="chapter-label text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">/ Progression</span>
           <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight font-sans">
             My Journey & Key Milestones
           </h2>
@@ -41,7 +41,7 @@ export default function Timeline() {
         </motion.div>
 
         {/* Dynamic Vertical Timeline */}
-        <div className="relative ml-4 md:ml-32 space-y-8 py-4">
+        <div className="milestones relative ml-4 space-y-6">
           {/* Animated line that draws from top on scroll-into-view */}
           <motion.div
             initial={{ scaleY: 0 }}
@@ -59,23 +59,15 @@ export default function Timeline() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
-              className="relative pl-6 md:pl-10"
+              className="milestone relative pl-7"
             >
               
               {/* Dot bullet indicator */}
-              <div className="absolute -left-[14px] top-1.5 w-7 h-7 rounded-full bg-[#020308] border border-white/10 flex items-center justify-center shadow-lg">
+              <div className="event-icon absolute -left-[14px] top-1.5 w-7 h-7 rounded-full bg-[#020308] border border-white/10 flex items-center justify-center shadow-lg">
                 {getTimelineIcon(idx)}
               </div>
 
-              {/* Side period indicator */}
-              <div className="hidden md:block absolute -left-32 top-2 text-right w-24">
-                <span className="text-[10.5px] font-mono text-cyan-400 font-semibold uppercase tracking-wider bg-white/[0.02] border border-white/5 px-2 py-1 rounded">
-                  {event.period}
-                </span>
-              </div>
-
-              {/* Mobile Period tag */}
-              <div className="md:hidden mb-1 inline-block">
+              <div className="mb-1 inline-block">
                 <span className="text-[9px] font-mono text-cyan-400 font-bold uppercase tracking-wider bg-white/[0.03] border border-white/5 px-2 py-0.5 rounded">
                   {event.period}
                 </span>

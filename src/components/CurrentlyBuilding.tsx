@@ -28,7 +28,7 @@ export default function CurrentlyBuilding() {
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="space-y-1 mb-6"
         >
-          <span className="text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">
+          <span className="chapter-label text-[10px] font-mono text-cyan-400 uppercase tracking-widest block font-bold">
             / Active Engineering
           </span>
           <h2 className="text-2xl sm:text-3xl font-semibold text-white tracking-tight">
@@ -44,13 +44,11 @@ export default function CurrentlyBuilding() {
           transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
           className="relative p-6 sm:p-8 rounded-[24px] liquid-glass-card card-saas overflow-hidden"
         >
-          {/* Subtle decorative atmosphere */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/5 rounded-full blur-[60px] pointer-events-none -z-10" />
 
           <div className="relative flex flex-col md:flex-row md:items-start justify-between gap-6">
             
             {/* Info details */}
-            <div className="space-y-4 max-w-xl">
+            <div className="space-y-4 flex-1">
               <div className="flex items-center space-x-2">
                 <span className="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold tracking-tight bg-amber-500/10 text-amber-400 border border-amber-500/20">
                   🚧 {activeProj.status || "Currently Building"}
@@ -87,7 +85,7 @@ export default function CurrentlyBuilding() {
             </div>
 
             {/* Current Focus Bullets Card */}
-            <div className="w-full md:w-80 p-5 rounded-[20px] bg-white/[0.01] border border-white/5 space-y-3.5 shrink-0">
+            <div className="w-full md:w-2/5 p-5 rounded-[20px] bg-white/[0.01] border border-white/5 space-y-3.5 shrink-0">
               <div className="flex items-center space-x-2 text-xs font-mono text-gray-400 font-bold border-b border-white/5 pb-2">
                 <Sparkles className="h-3.5 w-3.5 text-cyan-400" />
                 <span>Current Focus</span>
