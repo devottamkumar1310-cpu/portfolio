@@ -70,13 +70,24 @@
 
   /* The arch contracts on scroll to reveal the four facts. */
   .aperture{position:relative;height:137svh;min-height:780px}
-  .arch-anchor{position:absolute;bottom:0;height:100svh;width:1px;pointer-events:none}
   .arch-scene{
     position:sticky;top:0;height:100svh;min-height:560px;isolation:isolate;overflow:hidden;
     display:grid;place-items:center;--arch-w:clamp(300px,27vw,530px);--arch-h:clamp(470px,77svh,850px);
   }
-  .arch,.arch-copy{grid-area:1/1;width:var(--arch-w);height:var(--arch-h)}
-  .arch{background:linear-gradient(168deg,#171a20,#222834 55%,#334661);border-radius:100vw 100vw 0 0;z-index:-1;transform-origin:center}
+  .arch-copy{grid-area:1/1;width:var(--arch-w);height:var(--arch-h)}
+  .arch{
+    /* Measure both edges against the scene, including ultra-wide screens. */
+    --shrink:0;
+    --x:calc((100% - var(--arch-w)) / 2);
+    --y:calc((100% - var(--arch-h)) / 2);
+    --radius:calc(var(--arch-w) * .5 * var(--shrink));
+    position:absolute;z-index:-1;
+    inset:calc(var(--y) * var(--shrink)) calc(var(--x) * var(--shrink))
+      calc((100% - var(--arch-h) - var(--y)) * var(--shrink));
+    border-radius:var(--radius) var(--radius) 0 0;
+    background:linear-gradient(168deg,#171a20,#222834 55%,#334661);
+    box-shadow:inset 0 0 0 calc(1px * var(--shrink)) #c2dfff40,0 0 80px #91b9ff0d;
+  }
   .arch-copy{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--arch-w)*.19) calc(var(--arch-w)*.13) 0}
   .arch-copy .kicker{color:#e5f1ff}
   .arch-copy h2,.story li,.studies>h2,.chapters section h2,.studies>h1{font:400 clamp(44px,4.4vw,89px)/.98 var(--book);letter-spacing:-.055em}
@@ -147,11 +158,10 @@
   .hero-title h1{font-size:7.5vw}
   .hero-copy{width:31vw}
   .story{gap:6vw}
-  .aperture{min-height:0;height:auto}
-  .arch-scene{position:relative;height:auto;display:grid;grid-template-columns:1fr;gap:28px;padding:36px var(--gutter);--arch-w:min(90vw,400px);--arch-h:440px}
-  .arch-anchor{bottom:auto;top:0}
-  .arch{transform:none!important}
-  .facts{position:static;padding:0;gap:28px 18px;width:min(100%,480px)}
+  .aperture{min-height:calc(740px + 37svh)}
+  .arch{--y:36px}
+  .arch-scene{min-height:740px;align-content:start;grid-template-columns:1fr;gap:28px;padding:36px 0;--arch-w:min(90vw,400px);--arch-h:440px}
+  .facts{position:static;padding:0;gap:28px 18px;width:min(90vw,480px)}
   .fact{width:100%}
   .fact svg{display:none}
   .fact strong{font-size:clamp(28px,6.2vw,40px)}
@@ -208,6 +218,10 @@
 @media (prefers-reduced-motion:reduce){
   .aperture{height:auto;min-height:0}
   .arch-scene{position:relative}
+  .arch{--shrink:1!important}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:800px){
+  .arch-scene{height:auto;min-height:0}
 }
 
 /* A shared neutral surface keeps the artwork and portrait in focus. */
@@ -218,7 +232,6 @@
   }
   .portfolio + footer{background:#090a0d!important;border-color:var(--rule,#ffffff24)}
   .portfolio .masthead:not(.landing-head){background:#090a0d}
-  .arch{box-shadow:inset 0 0 0 1px #c2dfff40,0 0 80px #91b9ff0d}
   .arch-copy p,.arch-copy .kicker{color:white}
   .landing .study{padding:clamp(26px,2.8vw,50px) 0;gap:4vw}
   @media (min-width:1050px){

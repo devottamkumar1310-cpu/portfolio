@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import { type MotionStyle, motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { BIO_SUMMARY as bio } from '../data';
 
 const facts = [
@@ -13,25 +13,25 @@ export default function About(){
   const section = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
   const {scrollYProgress} = useScroll({target:section,offset:['start start','end end']});
-  const scale = useTransform(scrollYProgress,[0,.52,.91,1],[3.3,1.42,1,1]);
+  const progress = useTransform(scrollYProgress, [0, .08, .9, 1], [0, 0, 1, 1]);
+  const factsOpacity = useTransform(progress, [.85, 1], [0, 1]);
   return <section className="introduction">
-    <div className="aperture" ref={section}>
+    <div id="about" className="aperture" ref={section}>
       <div className="arch-scene">
-        <motion.div className="arch" style={{scale:reduced?1:scale}}/>
+        <motion.div className="arch" aria-hidden="true" style={{"--shrink":reduced ? 1 : progress} as MotionStyle}/>
         <div className="arch-copy">
           <p className="kicker">Introduction</p>
           <h2>About Me</h2>
           <p>{bio.subtitle}</p>
           <span className="signature">Devottam</span>
         </div>
-        <div className="facts">
+        <motion.div className="facts" style={{opacity: reduced ? 1 : factsOpacity}}>
           {facts.map(([value,label])=><div className="fact" key={value}>
             <strong>{value}</strong><span className="kicker">{label}</span>
             <svg aria-hidden="true" viewBox="0 0 125 55"><path d="M0 2H52L120 50" fill="none" stroke="currentColor"/><circle cx="120" cy="50" r="3" fill="currentColor"/></svg>
           </div>)}
-        </div>
+        </motion.div>
       </div>
-      <div id="about" className="arch-anchor"/>
     </div>
     <div className="story">
       <div><h3 className="kicker">My Journey</h3><p>{bio.aboutText}</p></div>
