@@ -49,3 +49,12 @@ test('SPA deep links work without rewriting assets and APIs',()=>{
     assert.ok(!route.test(file));
   }
 });
+
+test('correcting invalid contact details preserves the first delivery slot', async () => {
+  delete process.env.RESEND_API_KEY;
+  const same = {socket: {remoteAddress: 'contact-correction'}};
+  const form = {name: 'Example', email: 'example@example.org', message: 'Local test'};
+  assert.equal((await invoke(contact, {...form, name: '   '}, same)).status, 400);
+  assert.equal((await invoke(contact, form, same)).status, 503);
+  assert.equal((await invoke(contact, form, same)).status, 429);
+});

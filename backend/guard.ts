@@ -4,7 +4,7 @@ import type { Request, Response } from 'express';
 // Local backstop. On Vercel, use the edge firewall for cross-instance limits.
 export function guard(seconds: number) {
   const next = new Map<string, number>();
-  return (req: Request, res: Response) => {
+  return (req: Request, res: Response, validate?: () => boolean) => {
     res.setHeader('Cache-Control','no-store');
     if (req.method !== 'POST') {
       res.setHeader('Allow','POST');
@@ -37,6 +37,8 @@ export function guard(seconds: number) {
       res.status(429).json({error:'Please wait before trying again.'});
       return false;
     }
+    // Only consume a delivery slot once the form passes validation.
+    if (validate && !validate()) return false;
     next.set(key,now + seconds*1000);
     return true;
   };

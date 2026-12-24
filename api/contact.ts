@@ -4,15 +4,21 @@ import { guard } from '../backend/guard.js';
 
 const allow = guard(45);
 
-export default async function contact(req: Request, res: Response) {
-  if (!allow(req,res)) return;
+function validContact(req: Request, res: Response) {
   const { name, company = '', email, message } = req.body;
   if (![name, email, company, message].every(s => typeof s === 'string') ||
       !name.trim() || !message.trim() || message.length > 5000 ||
       [name, email, company].some(s => s.length > 200 || /[\r\n\0]/.test(s)) ||
       !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(email)) {
-    return res.status(400).json({error:'Check your name, email and message.'});
+    res.status(400).json({error:'Check your name, email and message.'});
+    return false;
   }
+  return true;
+}
+
+export default async function contact(req: Request, res: Response) {
+  if (!allow(req,res,() => validContact(req,res))) return;
+  const { name, company = '', email, message } = req.body;
   if (!process.env.RESEND_API_KEY) {
     return res.status(503).json({error:'Email unavailable. Please use the direct email link.'});
   }
